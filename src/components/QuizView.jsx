@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { logActivity } from "../lib/stats.js";
 import { useLang, meaning } from "../lib/i18n.jsx";
+import Icon from "./Icon.jsx";
 import { SpeakButton, speak, stopSpeaking } from "../lib/speech.jsx";
 
 // hz2id/id2hz/py2hz = kuis biasa; au2hz/au2py/au2id = kuis dengar (audio diputar, pilih hanzi / pinyin / arti)
@@ -166,7 +167,7 @@ export default function QuizView({ words, updateProg }) {
             <button className="listen-play" onClick={() => speak(w.h)} aria-label={t.listenAgain}>
               <PlayIcon size={40} />
             </button>
-            <button className="chip listen-slow" onClick={() => speak(w.h, 0.6)}>{t.listenSlow}</button>
+            <button className="chip listen-slow" onClick={() => speak(w.h, 0.6)}><Icon name="slow" /> {t.listenSlow}</button>
             <div className="listen-note">{type === "au2hz" ? t.listenHz : type === "au2py" ? t.listenPy : t.listenId}</div>
             {/* setelah menjawab, tampilkan kata yang tadi diputar */}
             {picked && <div className="listen-reveal"><span className="hz">{w.h}</span> <span className="py">{w.p}</span></div>}
@@ -199,7 +200,7 @@ export default function QuizView({ words, updateProg }) {
           })}
         </div>
         <button className="btn solid" style={{ marginTop: 18, width: "100%" }} disabled={!picked} onClick={() => next()}>
-          {t.nextQ}
+          {t.nextQ} <Icon name="arrowRight" />
         </button>
         <div className="keys" style={{ marginTop: 12 }}>
           <kbd>1</kbd>–<kbd>4</kbd> {t.keyAnswer} · <kbd>Enter</kbd> {t.keyNext}

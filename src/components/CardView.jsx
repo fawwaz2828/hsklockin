@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import StrokeOrder from "./StrokeOrder.jsx";
+import Icon from "./Icon.jsx";
 import { lnum, llevel } from "../data/lessons.js";
 import { shuffle, getItem, setItem } from "../lib/storage.js";
 import { gsap, prefersReducedMotion } from "../lib/motion.js";
@@ -286,10 +287,10 @@ export default function CardView({ words, multi, prog, updateProg, srs, updateSr
               {w && (mode !== "id" || flipped) && <SpeakButton text={w.h} label={t.listen} className="corner" />}
             </div>
             <div className="controls">
-              <button className="btn" onClick={() => go(-1)}>{t.prev}</button>
+              <button className="btn" onClick={() => go(-1)}><Icon name="arrowLeft" /> {t.prev}</button>
               <button className="btn warn" onClick={() => mark("u")}>{t.markU}</button>
-              <button className="btn ok" onClick={() => mark("k")}>{t.markK}</button>
-              <button className="btn" onClick={() => go(1)}>{t.next}</button>
+              <button className="btn ok" onClick={() => mark("k")}><Icon name="check" /> {t.markK}</button>
+              <button className="btn" onClick={() => go(1)}>{t.next} <Icon name="arrowRight" /></button>
             </div>
             {showStrokes && w && (
               <StrokeOrder ref={strokesRef} text={w.h} hidden={mode === "id" && !flipped} />

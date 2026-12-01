@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { itemLines, loadListening, LEVELS } from "../data/listening/index.js";
 import { useLang } from "../lib/i18n.jsx";
+import Icon from "./Icon.jsx";
 import { speakLines, stopSpeaking, ttsReady, useHasVoice } from "../lib/speech.jsx";
 import { getItem, setItem } from "../lib/storage.js";
 import { logActivity } from "../lib/stats.js";
@@ -161,7 +162,7 @@ export default function ListeningView({ defaultLevel = 4 }) {
           <option value="all">{t.lis.allParts(all.length)}</option>
           {parts.map(P => <option key={P.key} value={P.key}>{t.lis.parts[P.key - 1]} ({P.items.length})</option>)}
         </select>
-        <button className={"chip" + (slow ? " on" : "")} onClick={() => setSlow(s => !s)}>🐢 {t.lis.slow}</button>
+        <button className={"chip" + (slow ? " on" : "")} onClick={() => setSlow(s => !s)}><Icon name="slow" /> {t.lis.slow}</button>
         <button className={"chip" + (showQ ? " on" : "")} onClick={() => setShowQ(s => !s)}>{t.lis.showQ}</button>
       </div>
 
@@ -202,7 +203,7 @@ export default function ListeningView({ defaultLevel = 4 }) {
                   else if (done && ans[0] === v) cls += " wrong";
                   return (
                     <button key={k} className={cls} onClick={() => choose(0, v)} disabled={done}>
-                      <small className="opt-n">{k + 1}</small>{v ? "✓ 对" : "✗ 错"}
+                      <small className="opt-n">{k + 1}</small><Icon name={v ? "check" : "x"} /> {v ? "对" : "错"}
                     </button>
                   );
                 })}
@@ -235,7 +236,7 @@ export default function ListeningView({ defaultLevel = 4 }) {
           {done && (
             <div className="ord-result">
               <div className="ord-verdict">
-                {qs.every((q, i) => (q.judge ? ans[i] === q.ans : ans[i] === q.ansPos)) ? t.lis.right : t.lis.wrong}
+                {qs.every((q, i) => (q.judge ? ans[i] === q.ans : ans[i] === q.ansPos)) ? <><Icon name="check" /> {t.lis.right}</> : t.lis.wrong}
               </div>
               <div className="lis-script">
                 <div className="mono lis-label">{t.lis.script}</div>
@@ -251,10 +252,10 @@ export default function ListeningView({ defaultLevel = 4 }) {
 
         <div className="controls ord-controls lis-controls">
           {done ? (
-            <button className="btn solid" onClick={next}>{t.next}</button>
+            <button className="btn solid" onClick={next}>{t.next} <Icon name="arrowRight" /></button>
           ) : (
             <>
-              <button className="btn" onClick={play} disabled={!hasVoice}>{t.lis.replay}</button>
+              <button className="btn" onClick={play} disabled={!hasVoice}><Icon name="replay" /> {t.lis.replay}</button>
               <button className="btn" onClick={next}>{t.ord.skip}</button>
             </>
           )}

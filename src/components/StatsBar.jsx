@@ -1,5 +1,6 @@
 // Strip statistik: streak harian, kata dihafal minggu ini, total, aktivitas 7 hari (Sen–Min).
 import { useLang } from "../lib/i18n.jsx";
+import Icon from "./Icon.jsx";
 import { today } from "../lib/srs.js";
 import { streak, useStats, weekStart } from "../lib/stats.js";
 
@@ -18,7 +19,7 @@ export default function StatsBar({ prog }) {
   return (
     <div className="stats-bar">
       <div className={"stat streak" + (doneToday ? " on" : "")} title={doneToday ? t.stats.todayDone : st ? t.stats.keepIt : ""}>
-        <span className="stat-big">🔥 {st}</span>
+        <span className="stat-big"><Icon name="flame" className="flame" /> {st}</span>
         <span className="stat-lbl">{t.stats.streak(st)}</span>
       </div>
       <div className="stat">

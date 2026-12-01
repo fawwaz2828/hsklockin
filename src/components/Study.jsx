@@ -17,6 +17,7 @@ import { logActivity, markLearned } from "../lib/stats.js";
 import { changedKeys, stamp } from "../lib/stamps.js";
 import StatsBar from "./StatsBar.jsx";
 import AccountButton from "./AccountButton.jsx";
+import Icon from "./Icon.jsx";
 import { SYNC_EVENT } from "../lib/cloud.js";
 
 const lessonsIn = set => LESSONS.filter(L => L.set === set);
@@ -200,7 +201,7 @@ export default function Study({ view, setView }) {
         <a href="#/" className="mini-mark">HSKLOCKIN</a>
         <div className="topbar-right">
           <div className="toggles"><LangSwitch /><ThemeSwitch /></div>
-          <a href="#/" className="back-link">{t.home}</a>
+          <a href="#/" className="back-link"><Icon name="arrowLeft" /> {t.home}</a>
           <AccountButton />
         </div>
       </header>

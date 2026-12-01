@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LESSONS } from "../data/lessons.js";
 import { useLang } from "../lib/i18n.jsx";
+import Icon from "./Icon.jsx";
 import { speak, stopSpeaking, SpeakButton } from "../lib/speech.jsx";
 import { gsap, prefersReducedMotion } from "../lib/motion.js";
 import { getItem, setItem } from "../lib/storage.js";
@@ -153,7 +154,7 @@ export default function ReviewView({ pool, srs, updateSrs, prog, updateProg }) {
 
         {!w ? (
           <div className="empty">
-            {cards.length ? t.srs.emptyDone : t.srs.emptyNone}
+            {cards.length ? <><Icon name="done" className="empty-ico" /> {t.srs.emptyDone}</> : t.srs.emptyNone}
             <br />
             <small className="srs-empty-sub">{fresh.length ? t.srs.emptyHint(Math.min(NEW_BATCH, fresh.length)) : t.srs.allIn}</small>
             {fresh.length > 0 && (

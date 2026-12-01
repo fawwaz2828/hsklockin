@@ -1,3 +1,5 @@
+import Icon from "./Icon.jsx";
+
 /** Tombol dengan teks yang berguling 3D saat hover (pola tombol neutomni). */
 export default function RollButton({ children, onClick, ghost }) {
   return (
@@ -6,7 +8,7 @@ export default function RollButton({ children, onClick, ghost }) {
         <span>{children}</span>
         <span aria-hidden="true">{children}</span>
       </span>
-      <span className="arrow" aria-hidden="true">→</span>
+      <span className="arrow" aria-hidden="true"><Icon name="arrowRight" /></span>
     </button>
   );
 }

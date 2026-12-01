@@ -1,5 +1,6 @@
 import { VERS } from "../data/lessons.js";
 import { useLang } from "../lib/i18n.jsx";
+import Icon from "./Icon.jsx";
 
 export default function LessonBar({ curSet, lessons, sel, all, allCur, combine, picked, onSet, onLesson, onAll, onCombine }) {
   const { t } = useLang();
@@ -35,7 +36,7 @@ export default function LessonBar({ curSet, lessons, sel, all, allCur, combine, 
         <div className="lesson-head">
           <h4 className="mono">{t.lesson}</h4>
           <button className={"combine" + (combine ? " on" : "")} role="switch" aria-checked={combine} onClick={onCombine}>
-            <span className="box" aria-hidden="true">{combine ? "✓" : ""}</span>
+            <span className="box" aria-hidden="true">{combine && <Icon name="check" />}</span>
             {t.combine}
           </button>
         </div>

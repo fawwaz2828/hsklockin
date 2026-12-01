@@ -5,6 +5,7 @@ import { useLang, LangSwitch } from "../lib/i18n.jsx";
 import { ThemeSwitch } from "../lib/theme.jsx";
 import AccountButton from "./AccountButton.jsx";
 import RollButton from "./RollButton.jsx";
+import MemeTrail from "./MemeTrail.jsx";
 
 const WORD = "HSKLOCKIN".split("");
 
@@ -20,6 +21,7 @@ function useBeijingClock() {
 
 export default function Home() {
   const root = useRef(null);
+  const lower = useRef(null); // area foto meme yang mengikuti kursor
   const time = useBeijingClock();
   const { t, lang } = useLang();
   const locale = lang === "id" ? "id-ID" : "en-US";
@@ -59,6 +61,8 @@ export default function Home() {
         <span className="it">加油, jiāyóu!</span>
       </div>
 
+      <div className="home-lower" ref={lower}>
+      <MemeTrail target={lower} />
       <main className="home-main">
         <div className="home-text">
           {/* key={lang}: elemen dibuat baru tiap ganti bahasa. SplitText mengganti node teks di dalamnya,
@@ -78,6 +82,7 @@ export default function Home() {
         <span>{t.beijing}<br />{time} (GMT+8)</span>
         <span><i className="sq" /> {t.lessonsWords(LESSONS.length, total)}</span>
       </footer>
+      </div>
     </div>
   );
 }

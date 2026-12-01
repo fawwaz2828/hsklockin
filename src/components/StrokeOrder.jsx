@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import HanziWriter from "hanzi-writer";
 import { useLang } from "../lib/i18n.jsx";
+import Icon from "./Icon.jsx";
 
 const isHan = ch => /\p{Script=Han}/u.test(ch);
 const SIZE = 104;
@@ -124,8 +125,8 @@ const StrokeOrder = forwardRef(function StrokeOrder({ text, hidden }, ref) {
         <span className="mono">{t.strokes.title}</span>
         {!hidden && (
           <span className="strokes-btns">
-            <button type="button" className="chip" onClick={() => play(0)}>▶ {t.strokes.play}</button>
-            <button type="button" className={"chip" + (mode === "quiz" ? " on" : "")} onClick={quiz}>✍ {t.strokes.practice}</button>
+            <button type="button" className="chip" onClick={() => play(0)}><Icon name="play" /> {t.strokes.play}</button>
+            <button type="button" className={"chip" + (mode === "quiz" ? " on" : "")} onClick={quiz}><Icon name="pen" /> {t.strokes.practice}</button>
           </span>
         )}
       </div>

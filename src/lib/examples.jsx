@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { LESSONS } from "../data/lessons.js";
 import { useLang } from "./i18n.jsx";
 import { SpeakButton } from "./speech.jsx";
+import Icon from "../components/Icon.jsx";
 
 // Contoh kalimat disimpan di level terendah tempat hanzi itu muncul (sama untuk 2.0 & 3.0)
 const LEVEL = new Map();
@@ -46,7 +47,7 @@ export function MoreExamples({ h, compact = false }) {
   return (
     <div className={"more-ex" + (compact ? " compact" : "")} onClick={e => e.stopPropagation()} data-lenis-prevent>
       <button type="button" className="more-ex-btn" aria-expanded={open} onClick={() => setOpen(o => !o)}>
-        {open ? "▾" : "▸"} {t.moreEx}
+        <Icon name="chevron" className={open ? "open" : ""} /> {t.moreEx}
       </button>
       {open && (
         list === null ? <div className="more-ex-note">{t.loading}</div>

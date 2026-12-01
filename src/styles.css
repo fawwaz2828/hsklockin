@@ -19,10 +19,11 @@
   --hz-stroke: #2a1d1f;          /* goresan hanzi (Hanzi Writer): tinta gelap; radikal tetap merah */
   --hz-outline: #ece4e5;
 
+  /* tipografi mengikuti extrafazant.nl: Helvetica Now (berbayar) -> padanan gratis Inter Tight; wordmark dan logo tetap Anton */
   --f-word: "Anton", "Impact", sans-serif;
   --f-serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
-  --f-sans: "Vazirmatn", "Noto Sans SC", system-ui, sans-serif;
-  --f-mono: "Fira Code", ui-monospace, monospace;
+  --f-sans: "Inter Tight", "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+  --f-mono: "Inter Tight", "Helvetica Neue", Arial, sans-serif; /* label kecil; angka tetap rata lewat tabular-nums */
   --f-py: "Noto Sans SC", var(--f-sans); /* pinyin: tegak, glyph nada lengkap */
   --f-hz-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
   /* font hanzi bawaan komputer: Windows, macOS, lalu cadangan */
@@ -74,7 +75,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--f-sans);
-  font-size: 16px;
+  font-size: 16px; font-weight: 500; letter-spacing: -0.02em; /* extrafazant: teks medium, tracking rapat */
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
@@ -82,7 +83,7 @@ a { color: inherit; }
 button, select { font: inherit; color: inherit; }
 ::selection { background: var(--red); color: var(--on-red); }
 
-.mono { font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase; }
+.mono { font-family: var(--f-mono); font-weight: 500; font-size: 13px; letter-spacing: 0; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .it { font-family: var(--f-serif); font-style: italic; }
 .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
 
@@ -135,7 +136,7 @@ button, select { font: inherit; color: inherit; }
 
 .home-main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; padding: clamp(40px, 7vh, 96px) 0; }
 .home-text { grid-column: 2; max-width: 720px; }
-.statement { margin: 0; font-weight: 400; font-size: clamp(34px, 3.6vw, 64px); line-height: 1.02; letter-spacing: -0.02em; }
+.statement { margin: 0; font-weight: 500; font-size: clamp(34px, 3.6vw, 64px); line-height: 0.95; letter-spacing: -0.04em; }
 .statement em { font-family: var(--f-serif); font-size: 1.12em; letter-spacing: -0.01em; }
 .desc { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; margin: 28px 0 32px; max-width: 600px; }
 .desc b { font-weight: 600; }
@@ -163,7 +164,7 @@ button, select { font: inherit; color: inherit; }
 .back-link:hover { text-decoration: underline; }
 
 .study-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin: 40px 0 28px; }
-.study-title { font-family: var(--f-sans); font-weight: 400; font-size: clamp(34px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.02em; margin: 0; }
+.study-title { font-family: var(--f-sans); font-weight: 600; font-size: clamp(34px, 4.4vw, 64px); line-height: 0.9; letter-spacing: -0.04em; margin: 0; }
 .study-title em { font-family: var(--f-serif); }
 .study-sub { color: var(--muted); margin-top: 10px; }
 .study-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -309,7 +310,7 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--line); border-bottom-w
 /* ---- Statistik ---- */
 .stats-bar { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0 0 18px; }
 .stat { background: var(--paper); padding: 10px 16px; display: flex; flex-direction: column; justify-content: center; gap: 2px; flex: 1 1 auto; min-width: 0; }
-.stat-big { font-family: var(--f-word); font-size: 26px; line-height: 1; color: var(--ink); }
+.stat-big { font-family: var(--f-sans); font-weight: 700; letter-spacing: -0.03em; font-size: 26px; line-height: 1; color: var(--ink); }
 .stat-lbl { font-family: var(--f-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .stat.streak:not(.on) .stat-big { opacity: .55; }
 .week-bars { align-items: center; flex: 0 0 auto; }
@@ -506,3 +507,28 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--line); border-bottom-w
 .more-ex-list .t { color: var(--muted); font-size: 13px; }
 .more-ex.compact { margin-top: 6px; }
 .more-ex.compact .more-ex-btn { font-size: 11px; }
+
+/* ---- Ikon SVG (components/Icon.jsx) ---- */
+.ico { display: inline-block; vertical-align: -0.14em; flex: none; }
+.btn .ico, .chip .ico, .back-link .ico { margin: 0 1px; }
+.roll-btn .arrow .ico { vertical-align: -0.1em; }
+.stat-big .flame { color: var(--red); vertical-align: -0.08em; width: 0.85em; height: 0.85em; }
+.stat.streak:not(.on) .flame { color: var(--muted); }
+.combine .box .ico { width: 12px; height: 12px; stroke-width: 2.6; }
+.more-ex-btn .ico { transition: transform 0.25s var(--ease-out); }
+.more-ex-btn .ico.open { transform: rotate(90deg); }
+.empty .empty-ico { color: var(--red); vertical-align: -0.12em; }
+.opt .ico { vertical-align: -0.12em; }
+
+/* ---- Jejak foto meme di beranda (components/MemeTrail.jsx) ---- */
+.home-lower { flex: 1; display: flex; flex-direction: column; position: relative; }
+.meme-trail { position: absolute; inset: 0 calc(var(--gutter) * -1) calc(var(--gutter) * -1); overflow: hidden; pointer-events: none; z-index: 0; }
+/* teks & tombol di atas foto */
+.home-lower > .home-main, .home-lower > .home-foot { position: relative; z-index: 1; }
+.meme {
+  position: absolute; left: 0; top: 0; display: block;
+  width: clamp(130px, 13vw, 220px); height: auto; max-height: 280px; object-fit: cover;
+  border: 4px solid var(--paper); outline: 1px solid var(--stroke);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
+  user-select: none; will-change: transform;
+}

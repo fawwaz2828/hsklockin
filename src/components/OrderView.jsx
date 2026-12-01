@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ORDER, ORDER_ITEMS } from "../data/order.js";
 import { useLang } from "../lib/i18n.jsx";
+import Icon from "./Icon.jsx";
 import { speak, stopSpeaking, SpeakButton } from "../lib/speech.jsx";
 import { getItem, setItem } from "../lib/storage.js";
 import { logActivity } from "../lib/stats.js";
@@ -150,7 +151,7 @@ export default function OrderView() {
 
           {state !== "play" && (
             <div className="ord-result">
-              <div className="ord-verdict">{state === "right" ? t.ord.right : t.ord.wrong}</div>
+              <div className="ord-verdict">{state === "right" ? <><Icon name="check" /> {t.ord.right}</> : t.ord.wrong}</div>
               <div className="ord-correct">
                 {item.answer} <SpeakButton text={item.answer} rate={0.8} label={t.listenEx} className="inline" />
               </div>
@@ -175,7 +176,7 @@ export default function OrderView() {
               <button className="btn ok" onClick={check} disabled={!full}>{t.ord.check}</button>
             </>
           ) : (
-            <button className="btn solid" onClick={next}>{t.next}</button>
+            <button className="btn solid" onClick={next}>{t.next} <Icon name="arrowRight" /></button>
           )}
         </div>
         <div className="keys">
