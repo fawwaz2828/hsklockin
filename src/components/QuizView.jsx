@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { logActivity } from "../lib/stats.js";
 import { useLang, meaning } from "../lib/i18n.jsx";
 import Icon from "./Icon.jsx";
-import { SpeakButton, speak, stopSpeaking } from "../lib/speech.jsx";
+import { SpeakButton, speak, stopSpeaking, sayText } from "../lib/speech.jsx";
 
 // hz2id/id2hz/py2hz = kuis biasa; au2hz/au2py/au2id = kuis dengar (audio diputar, pilih hanzi / pinyin / arti)
 const TYPES = ["hz2id", "id2hz", "py2hz", "au2hz", "au2py", "au2id"];
@@ -105,7 +105,7 @@ export default function QuizView({ words, updateProg }) {
 
   // kuis dengar: putar audio otomatis setiap soal baru
   useEffect(() => {
-    if (listen && q) speak(q.word.h);
+    if (listen && q) speak(sayText(q.word));
   }, [q, listen]);
   useEffect(() => stopSpeaking, []);
 
@@ -114,7 +114,7 @@ export default function QuizView({ words, updateProg }) {
     setPicked(o.k);
     const ok = o.k === q.word.k;
     setScore(s => ({ right: s.right + (ok ? 1 : 0), total: s.total + 1 }));
-    speak(q.word.h); // setelah menjawab, dengarkan pengucapan jawaban yang benar
+    speak(sayText(q.word)); // setelah menjawab, dengarkan pengucapan jawaban yang benar
     if (!ok) updateProg(p => { p[q.word.k] = "u"; return p; }); // → tercatat sebagai aktivitas lewat Study
     else logActivity();
   };
@@ -131,7 +131,7 @@ export default function QuizView({ words, updateProg }) {
       if (!h.q) return;
       if (/^[1-4]$/.test(e.key) && !h.picked) { const o = h.q.opts[+e.key - 1]; if (o) h.answer(o); }
       else if (e.key === "Enter" && h.picked) { e.preventDefault(); h.next(); }
-      else if ((e.key === " " || e.key.toLowerCase() === "r") && h.listen) { e.preventDefault(); speak(h.q.word.h); }
+      else if ((e.key === " " || e.key.toLowerCase() === "r") && h.listen) { e.preventDefault(); speak(sayText(h.q.word)); }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -164,10 +164,10 @@ export default function QuizView({ words, updateProg }) {
 
         {listen ? (
           <div className="listen-q">
-            <button className="listen-play" onClick={() => speak(w.h)} aria-label={t.listenAgain}>
+            <button className="listen-play" onClick={() => speak(sayText(w))} aria-label={t.listenAgain}>
               <PlayIcon size={40} />
             </button>
-            <button className="chip listen-slow" onClick={() => speak(w.h, 0.6)}><Icon name="slow" /> {t.listenSlow}</button>
+            <button className="chip listen-slow" onClick={() => speak(sayText(w), 0.6)}><Icon name="slow" /> {t.listenSlow}</button>
             <div className="listen-note">{type === "au2hz" ? t.listenHz : type === "au2py" ? t.listenPy : t.listenId}</div>
             {/* setelah menjawab, tampilkan kata yang tadi diputar */}
             {picked && <div className="listen-reveal"><span className="hz">{w.h}</span> <span className="py">{w.p}</span></div>}
@@ -179,7 +179,7 @@ export default function QuizView({ words, updateProg }) {
             </div>
             {/* soal Arti → Hanzi: suara baru boleh diputar setelah menjawab, supaya tidak membocorkan jawaban */}
             {(type !== "id2hz" || picked) && (
-              <div className="quiz-say"><SpeakButton text={w.h} label={t.listen} /></div>
+              <div className="quiz-say"><SpeakButton text={sayText(w)} label={t.listen} /></div>
             )}
           </>
         )}

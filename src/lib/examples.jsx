@@ -56,7 +56,7 @@ export function MoreExamples({ h, compact = false }) {
           <ol className="more-ex-list">
             {list.map(([zh, py, id, en], i) => (
               <li key={i}>
-                <div className="z">{zh} <SpeakButton text={zh} rate={0.8} label={t.listenEx} className="inline" /></div>
+                <div className="z">{zh} <SpeakButton text={zh} rate={0.8} label={t.listenEx} className="inline" extra /></div>
                 {py && <div className="y">{py}</div>}
                 <div className="t">{lang === "en" ? en || id : id}</div>
               </li>

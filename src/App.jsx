@@ -2,12 +2,17 @@ import { useEffect, useState } from "react";
 import { startSmoothScroll, scrollTop } from "./lib/motion.js";
 import Home from "./components/Home.jsx";
 import Study from "./components/Study.jsx";
+import ExamPage from "./components/ExamPage.jsx";
+import { HAS_EXAM } from "./components/ExamView.jsx";
 
-// Routing sederhana lewat hash: #/  ·  #/flashcard  ·  #/ulang  ·  #/kuis  ·  #/simak  ·  #/susun  ·  #/daftar
-const ROUTES = { flashcard: "cards", ulang: "review", kuis: "quiz", simak: "listen", susun: "order", daftar: "list" };
-const VIEW_TO_ROUTE = { cards: "flashcard", review: "ulang", quiz: "kuis", listen: "simak", order: "susun", list: "daftar" };
+// Routing sederhana lewat hash: #/  ·  #/flashcard  ·  #/ulang  ·  #/kuis  ·  #/simak  ·  #/susun  ·  #/ujian  ·  #/daftar
+const ROUTES = { flashcard: "cards", ulang: "review", kuis: "quiz", simak: "listen", susun: "order", ujian: "exam", daftar: "list" };
+const VIEW_TO_ROUTE = { cards: "flashcard", review: "ulang", quiz: "kuis", listen: "simak", order: "susun", exam: "ujian", list: "daftar" };
 
-const readRoute = () => ROUTES[window.location.hash.replace(/^#\/?/, "")] || null;
+const readRoute = () => {
+  const v = ROUTES[window.location.hash.replace(/^#\/?/, "")] || null;
+  return v === "exam" && !HAS_EXAM ? null : v; // tanpa soal lokal (mis. di Vercel), #/ujian kembali ke beranda
+};
 
 export const go = view => {
   window.location.hash = view ? "/" + VIEW_TO_ROUTE[view] : "/";
@@ -23,5 +28,6 @@ export default function App() {
     return () => window.removeEventListener("hashchange", on);
   }, []);
 
+  if (view === "exam") return <ExamPage />; // halaman sendiri, dibuka dari beranda
   return view ? <Study view={view} setView={go} /> : <Home />;
 }

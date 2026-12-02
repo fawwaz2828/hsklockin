@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { LESSONS } from "../data/lessons.js";
 import { useLang } from "../lib/i18n.jsx";
 import Icon from "./Icon.jsx";
-import { speak, stopSpeaking, SpeakButton } from "../lib/speech.jsx";
+import { speak, stopSpeaking, SpeakButton, sayText } from "../lib/speech.jsx";
 import { gsap, prefersReducedMotion } from "../lib/motion.js";
 import { getItem, setItem } from "../lib/storage.js";
 import { AGAIN, HARD, GOOD, EASY, today, review, isDue, nextInterval, fmtDays } from "../lib/srs.js";
@@ -95,7 +95,7 @@ export default function ReviewView({ pool, srs, updateSrs, prog, updateProg }) {
   };
 
   const handlers = useRef();
-  handlers.current = { flip: () => curKey && setFlipped(f => !f), rate, say: () => w && speak(w.h), flipped };
+  handlers.current = { flip: () => curKey && setFlipped(f => !f), rate, say: () => w && speak(sayText(w)), flipped };
   useEffect(() => {
     const onKey = e => {
       if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
@@ -169,7 +169,7 @@ export default function ReviewView({ pool, srs, updateSrs, prog, updateProg }) {
               <div className={"card" + (flipped ? " flip" : "")}>
                 <Faces w={w} mode={mode} multi="level" status={card?.n ? prog[w.k] : null} />
               </div>
-              {(mode !== "id" || flipped) && <SpeakButton text={w.h} label={t.listen} className="corner" />}
+              {(mode !== "id" || flipped) && <SpeakButton text={sayText(w)} label={t.listen} className="corner" />}
               {!card?.n && <span className="srs-new">{t.srs.newTag}</span>}
             </div>
             {flipped ? (

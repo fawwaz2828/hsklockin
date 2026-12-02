@@ -5,7 +5,7 @@ import { lnum, llevel } from "../data/lessons.js";
 import { shuffle, getItem, setItem } from "../lib/storage.js";
 import { gsap, prefersReducedMotion } from "../lib/motion.js";
 import { useLang, meaning } from "../lib/i18n.jsx";
-import { speak, stopSpeaking, useHasVoice, SpeakButton } from "../lib/speech.jsx";
+import { speak, stopSpeaking, useHasVoice, SpeakButton, sayText } from "../lib/speech.jsx";
 import { MoreExamples } from "../lib/examples.jsx";
 import { AGAIN, GOOD, review, isDue } from "../lib/srs.js";
 
@@ -150,7 +150,7 @@ export default function CardView({ words, multi, prog, updateProg, srs, updateSr
   // Auto suara: baca kata saat kartu baru tampil (atau saat dibalik, kalau depan = arti)
   useEffect(() => {
     if (!autoSay || !w) return;
-    if (mode !== "id" ? !flipped : flipped) speak(w.h);
+    if (mode !== "id" ? !flipped : flipped) speak(sayText(w));
   }, [autoSay, shownKey, mode, flipped]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => stopSpeaking, []); // berhenti bicara saat pindah halaman
 
@@ -185,7 +185,7 @@ export default function CardView({ words, multi, prog, updateProg, srs, updateSr
 
   // Keyboard: handler selalu memakai state terbaru lewat ref
   const handlers = useRef();
-  handlers.current = { flip: () => setFlipped(f => !f), go, mark, say: () => w && speak(w.h), strokes: () => strokesRef.current?.play() };
+  handlers.current = { flip: () => setFlipped(f => !f), go, mark, say: () => w && speak(sayText(w)), strokes: () => strokesRef.current?.play() };
   useEffect(() => {
     const onKey = e => {
       if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
@@ -198,6 +198,7 @@ export default function CardView({ words, multi, prog, updateProg, srs, updateSr
       else if (e.key.toLowerCase() === "n") h.mark("u");
       else if (e.key.toLowerCase() === "m") h.mark("k");
       else if (e.key.toLowerCase() === "l") h.say();
+      else if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); h.say(); } // Spasi = putar audio
       else if (e.key.toLowerCase() === "s") h.strokes();
     };
     document.addEventListener("keydown", onKey);
@@ -284,7 +285,7 @@ export default function CardView({ words, multi, prog, updateProg, srs, updateSr
               </div>
               {/* satu tombol suara di luar kartu 3D (di HP tombol di sisi belakang kartu bisa ikut tembus terlihat);
                   disembunyikan di sisi depan kalau depan = arti, supaya tidak membocorkan jawaban */}
-              {w && (mode !== "id" || flipped) && <SpeakButton text={w.h} label={t.listen} className="corner" />}
+              {w && (mode !== "id" || flipped) && <SpeakButton text={sayText(w)} label={t.listen} className="corner" />}
             </div>
             <div className="controls">
               <button className="btn" onClick={() => go(-1)}><Icon name="arrowLeft" /> {t.prev}</button>
@@ -297,7 +298,7 @@ export default function CardView({ words, multi, prog, updateProg, srs, updateSr
             )}
             <div className="keys">
               <kbd>↑</kbd> <kbd>↓</kbd> {t.keys[0]} · <kbd>←</kbd> <kbd>→</kbd> {t.keys[1]} · <kbd>N</kbd> {t.keys[2]} ·{" "}
-              <kbd>M</kbd> {t.keys[3]} · <kbd>L</kbd> {t.keys[4]}{showStrokes && <> · <kbd>S</kbd> {t.keys[5]}</>}
+              <kbd>M</kbd> {t.keys[3]} · <kbd>L</kbd>/<kbd>{t.space}</kbd> {t.keys[4]}{showStrokes && <> · <kbd>S</kbd> {t.keys[5]}</>}
               {!hasVoice && <div className="hint" style={{ marginTop: 6, fontSize: 11 }}>{t.noVoice}</div>}
               <div className="hint" style={{ marginTop: 6, fontSize: 11 }}>{t.keysNote}</div>
             </div>

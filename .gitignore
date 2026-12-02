@@ -2,3 +2,9 @@ node_modules
 dist
 .env
 .env.local
+
+# soal & audio ujian HSK resmi: hanya untuk latihan pribadi, jangan di-push
+src/exam/
+
+# laporan pelafalan dari scripts/generate_audio.py (dibuat ulang tiap generate)
+audio-report.md

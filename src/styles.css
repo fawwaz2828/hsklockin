@@ -10,14 +10,15 @@
   --red: #cf1830;
   --red-2: #b01428;              /* hover / tekan */
   --red-soft: #fbe8eb;
-  --muted: #d9606f;              /* merah pudar untuk teks sekunder */
+  --muted: #6b6264;              /* abu-abu untuk teks sekunder */
   --line: #f3d3d8;
   --on-red: #ffffff;             /* teks di atas blok merah */
-  --ink: #cf1830;                /* warna teks: merah di mode terang */
+  --ink: #141011;                /* warna teks: hitam di mode terang (merah hanya untuk aksen) */
   --stroke: #cf1830;             /* garis tepi: merah di terang, abu di gelap */
   --stroke-hover: #cf1830;
   --hz-stroke: #2a1d1f;          /* goresan hanzi (Hanzi Writer): tinta gelap; radikal tetap merah */
   --hz-outline: #ece4e5;
+  --mark: var(--red);            /* logo HSKLOCKIN: merah di terang, putih di gelap */
 
   /* tipografi mengikuti extrafazant.nl: Helvetica Now (berbayar) -> padanan gratis Inter Tight; wordmark dan logo tetap Anton */
   --f-word: "Anton", "Impact", sans-serif;
@@ -43,14 +44,14 @@
   :root:not([data-theme="light"]) {
     --paper: #120b0c; --paper-2: #1c1214; --red: #f2384d; --red-2: #ff5367;
     --red-soft: #351318; --muted: #a8999b; --line: #2f2a2b; --on-red: #ffffff; --ink: #f7f1f1;
-    --stroke: #463d3f; --stroke-hover: #8f8587; --hz-stroke: #f7f1f1; --hz-outline: #3a3233;
+    --stroke: #463d3f; --stroke-hover: #8f8587; --hz-stroke: #f7f1f1; --hz-outline: #3a3233; --mark: #f7f1f1;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #120b0c; --paper-2: #1c1214; --red: #f2384d; --red-2: #ff5367;
   --red-soft: #351318; --muted: #a8999b; --line: #2f2a2b; --on-red: #ffffff; --ink: #f7f1f1;
-    --stroke: #463d3f; --stroke-hover: #8f8587; --hz-stroke: #f7f1f1; --hz-outline: #3a3233;
+    --stroke: #463d3f; --stroke-hover: #8f8587; --hz-stroke: #f7f1f1; --hz-outline: #3a3233; --mark: #f7f1f1;
   color-scheme: dark;
 }
 /* transisi halus saat ganti tema */
@@ -122,7 +123,7 @@ button, select { font: inherit; color: inherit; }
 /* ---------- Home ---------- */
 .home { min-height: 100svh; display: flex; flex-direction: column; padding: var(--gutter); }
 .wordmark {
-  margin: 0; font-family: var(--f-word); font-weight: 400; color: var(--ink);
+  margin: 0; font-family: var(--f-word); font-weight: 400; color: var(--mark);
   font-size: 20.5vw; line-height: 0.9; text-transform: uppercase;
   display: flex; justify-content: space-between; overflow: hidden; margin-top: -0.04em;
 }
@@ -159,7 +160,7 @@ button, select { font: inherit; color: inherit; }
   padding: 12px var(--gutter); background: color-mix(in srgb, var(--paper) 86%, transparent);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
 }
-.mini-mark { font-family: var(--f-word); font-size: 30px; line-height: 1; letter-spacing: 0.04em; text-decoration: none; }
+.mini-mark { color: var(--mark); font-family: var(--f-word); font-size: 30px; line-height: 1; letter-spacing: 0.04em; text-decoration: none; }
 .back-link { text-decoration: none; font-size: 15px; }
 .back-link:hover { text-decoration: underline; }
 
@@ -532,3 +533,89 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--line); border-bottom-w
   box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
   user-select: none; will-change: transform;
 }
+
+/* ---- Ujian: mock test dari soal HSK resmi lokal (components/ExamView.jsx) ---- */
+.mock-intro { color: var(--muted); margin: 0 0 18px; max-width: 680px; }
+.mock-group { font-size: 12px; color: var(--muted); margin: 22px 0 10px; font-weight: 500; }
+.mock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.mock-card { border: 1px solid var(--line); background: var(--paper); padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color .25s; }
+.mock-card:hover { border-color: var(--stroke-hover); }
+.mock-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mock-level { font-family: var(--f-word); font-size: 30px; line-height: 1; }
+.mock-badge { font-size: 11px; padding: 2px 6px; background: var(--red-soft); color: var(--ink); }
+.mock-meta { font-size: 11px; color: var(--muted); }
+.mock-secs { display: flex; flex-wrap: wrap; gap: 4px; }
+.mock-secs span { font-size: 12px; padding: 2px 7px; background: var(--paper-2); }
+.mock-last { font-size: 11px; color: var(--ink); }
+.mock-card .btn { margin-top: auto; }
+
+.mock-bar { position: sticky; top: 57px; z-index: 15; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 0; margin-bottom: 12px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line); }
+.mock-title { font-family: var(--f-word); font-size: 22px; margin-right: auto; }
+.mock-progress { font-size: 12px; color: var(--muted); }
+.mock-clock { font-size: 22px; font-weight: 600; padding: 2px 10px; border: 1px solid var(--stroke); font-variant-numeric: tabular-nums; }
+.mock-clock.low { color: var(--red); border-color: var(--red); }
+.mock-clock.over { background: var(--red); color: var(--on-red); border-color: var(--red); }
+.mock-finish { padding: 9px 14px; }
+
+.mock-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+.mock-paper { position: sticky; top: 120px; }
+.mock-paper-links { display: flex; gap: 6px; margin-bottom: 8px; }
+.mock-paper-links .chip { text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+.mock-pdf { display: block; width: 100%; height: calc(100vh - 175px); min-height: 480px; border: 1px solid var(--line); background: var(--paper-2); }
+.mock-side { min-width: 0; }
+.mock-audio { border: 1px solid var(--line); padding: 12px; margin-bottom: 12px; background: var(--paper-2); }
+.mock-audio audio { width: 100%; display: block; }
+.mock-audio-label { font-size: 11px; color: var(--muted); margin: 6px 0 4px; }
+.mock-note { font-size: 12.5px; color: var(--muted); margin: 6px 0; }
+.mock-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.mock-filter { margin-bottom: 10px; }
+.mock-sheet-title { margin: 8px 0 6px; font-size: 12px; font-weight: 500; }
+.mock-sec { margin-bottom: 18px; }
+.mock-sec-name { margin: 0 0 4px; font-family: var(--f-hz); font-size: 20px; font-weight: 500; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+.mock-part { font-size: 11px; color: var(--muted); margin: 10px 0 2px; }
+
+.mq { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: start; padding: 6px 4px; border-bottom: 1px solid var(--line); scroll-margin-top: 140px; }
+.mq.ok { background: color-mix(in srgb, #2e9d5b 9%, transparent); }
+.mq.bad { background: var(--red-soft); }
+.mq-n { font-size: 13px; padding-top: 6px; text-align: right; color: var(--muted); }
+.mq-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.bubs { display: flex; flex-wrap: wrap; gap: 5px; }
+.bub { width: 34px; height: 30px; border: 1px solid var(--stroke); background: var(--paper); color: var(--ink); cursor: pointer;
+  font-family: var(--f-sans); font-size: 14px; font-weight: 600; transition: background .15s, color .15s, border-color .15s; }
+.bub:hover:not(:disabled) { background: var(--red-soft); }
+.bub.on { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.bub:disabled { cursor: default; }
+.bub.key { outline: 2px solid #2e9d5b; outline-offset: 1px; }
+.mq-input { width: 100%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 16px var(--f-hz); padding: 7px 10px; }
+.mq-input:focus { outline: none; border-color: var(--ink); }
+.mq-essay { min-height: 110px; resize: vertical; font-size: 15px; line-height: 1.6; }
+.mq-key { font-size: 14px; }
+.mq-key .mono { font-size: 11px; color: var(--muted); }
+.mq-self { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.mock-finish-bottom { width: 100%; margin-top: 8px; }
+
+.mock-result { border: 1px solid var(--stroke); padding: 16px 18px; margin-bottom: 16px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.mock-score { display: flex; flex-direction: column; }
+.mock-score b { font-family: var(--f-word); font-weight: 400; font-size: 56px; line-height: 1; }
+.mock-score small { font-size: 26px; color: var(--muted); }
+.mock-pct { font-size: 18px; font-weight: 600; }
+.mock-sec-scores { display: grid; gap: 8px; }
+.mock-sec-score { display: grid; grid-template-columns: 60px 70px 1fr; align-items: center; gap: 10px; }
+.mock-sec-score b { font-weight: 600; }
+.mock-sec-score i { display: block; height: 6px; background: var(--red); }
+.mock-result .lis-warn { grid-column: 1 / -1; margin: 0; }
+
+.rec-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--on-red); margin-right: 4px; animation: rec-blink 1s infinite; }
+.rec-dot.idle { background: var(--red); animation: none; }
+@keyframes rec-blink { 50% { opacity: .3; } }
+.mq-body audio { width: 100%; }
+
+@media (max-width: 920px) {
+  .mock-layout { grid-template-columns: minmax(0, 1fr); }
+  .mock-paper { position: static; }
+  .mock-pdf { height: 70vh; }
+  .mock-result { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .mock-bar { top: 53px; } .mock-title { font-size: 18px; } .mock-clock { font-size: 18px; } }

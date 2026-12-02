@@ -6,6 +6,7 @@ import { ThemeSwitch } from "../lib/theme.jsx";
 import AccountButton from "./AccountButton.jsx";
 import RollButton from "./RollButton.jsx";
 import MemeTrail from "./MemeTrail.jsx";
+import { HAS_EXAM } from "./ExamView.jsx";
 
 const WORD = "HSKLOCKIN".split("");
 
@@ -73,6 +74,8 @@ export default function Home() {
           <p className="desc" key={"desc-" + lang}>{t.desc(total)}</p>
           <div className="home-cta">
             <RollButton onClick={() => (window.location.hash = "/flashcard")}>{t.start}</RollButton>
+            {/* hanya muncul kalau ada soal ujian lokal di src/exam (tidak ada di Vercel) */}
+            {HAS_EXAM && <RollButton ghost onClick={() => (window.location.hash = "/ujian")}>{t.mockTest}</RollButton>}
             <span className="cta-note mono">{t.views.cards} · {t.views.quiz} · {t.views.list}</span>
           </div>
         </div>

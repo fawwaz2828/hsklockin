@@ -1,11 +1,11 @@
 // Tab "Menyimak": latihan 听力 gaya HSK 1–4 (bagian 1 benar/salah, bagian 2 dialog pendek, bagian 3 dialog panjang/bacaan).
 // Bank soal per level dimuat terpisah (src/data/listening/).
-// Audio memakai TTS browser (speakLines); teks & terjemahan baru tampil setelah menjawab, seperti ujian.
+// Audio: file edge-tts per peran (speakLines), cadangan TTS browser; teks & terjemahan baru tampil setelah menjawab, seperti ujian.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { itemLines, loadListening, LEVELS } from "../data/listening/index.js";
 import { useLang } from "../lib/i18n.jsx";
 import Icon from "./Icon.jsx";
-import { speakLines, stopSpeaking, ttsReady, useHasVoice } from "../lib/speech.jsx";
+import { speakLines, stopSpeaking, useLinesReady, useHasVoice } from "../lib/speech.jsx";
 import { getItem, setItem } from "../lib/storage.js";
 import { logActivity } from "../lib/stats.js";
 import { SYNC_EVENT } from "../lib/cloud.js";
@@ -31,6 +31,8 @@ function makeQs(e) {
 // yang dibacakan: bagian 1 = narasi saja (pernyataan ★ tercetak); bagian 2/3 = dialog lalu "问：…" tiap pertanyaan
 const audioLines = e => itemLines(e.part, e.item);
 
+let deckSeq = 0; // nomor urut deck, supaya deck baru (diacak ulang) selalu dianggap soal baru
+
 const makeDeck = (all, part, res) => {
   const pool = all.filter(e => part === "all" || e.part === +part);
   return [...shuffled(pool.filter(e => res[e.id] !== 1)), ...shuffled(pool.filter(e => res[e.id] === 1))];
@@ -38,7 +40,8 @@ const makeDeck = (all, part, res) => {
 
 export default function ListeningView({ defaultLevel = 4 }) {
   const { t, lang } = useLang();
-  const hasVoice = useHasVoice() || ttsReady;
+  const linesReady = useLinesReady();
+  const hasVoice = useHasVoice() || linesReady;
   const [level, setLevel] = useState(() => +getItem("hsk-listen-level") || defaultLevel);
   const [parts, setParts] = useState(null); // bank soal level aktif (null = sedang dimuat)
   const [part, setPart] = useState(() => getItem("hsk-listen-part") || "all");
@@ -49,6 +52,7 @@ export default function ListeningView({ defaultLevel = 4 }) {
   const all = useMemo(() => (parts ? flatten(level, parts) : []), [parts, level]);
   const [pos, setPos] = useState(0);
   const [qs, setQs] = useState([]);
+  const [qsKey, setQsKey] = useState(null); // soal mana yang dimiliki `qs`
   const [ans, setAns] = useState([]);       // jawaban per pertanyaan (indeks posisi / true|false)
   const [slow, setSlow] = useState(() => getItem("hsk-listen-slow") === "1");
   const [showQ, setShowQ] = useState(false); // tampilkan teks pertanyaan sebelum menjawab
@@ -80,7 +84,19 @@ export default function ListeningView({ defaultLevel = 4 }) {
   useEffect(() => stopSpeaking, []);
 
   const e = deck[pos % deck.length];
-  const done = qs.length > 0 && ans.length === qs.length && ans.every(a => a !== undefined);
+  // Pertanyaan harus milik soal yang sedang tampil. Kalau masih punya soal sebelumnya (mis. baru pindah
+  // dari bagian 1 benar/salah ke bagian 3), buat ulang saat render juga — kalau tidak, render pertama
+  // memakai pertanyaan bagian 1 (tanpa opsi) untuk kartu bagian 2/3 → crash, halaman kosong.
+  const deckId = useMemo(() => ++deckSeq, [deck]);
+  const qKey = e ? `${deckId}:${pos}:${e.id}` : null;
+  if (e && qsKey !== qKey) {
+    setQsKey(qKey);
+    setQs(makeQs(e));
+    setAns([]);
+    setPlays(0);
+  }
+  const curQs = qsKey === qKey ? qs : [];
+  const done = curQs.length > 0 && ans.length === curQs.length && ans.every(a => a !== undefined);
 
   const play = () => {
     if (!e) return;
@@ -89,27 +105,24 @@ export default function ListeningView({ defaultLevel = 4 }) {
     speakLines(audioLines(e), { rate: slow ? 0.7 : 0.9, onEnd: () => setPlaying(false) });
   };
 
+  // ganti soal → hentikan audio yang masih berjalan
   useEffect(() => {
-    if (!e) return;
-    setQs(makeQs(e));
-    setAns([]);
-    setPlays(0);
     stopSpeaking();
     setPlaying(false);
-  }, [e, pos]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [qKey]);
 
   const choose = (qi, v) => {
     if (ans[qi] !== undefined) return;
     const next = [...ans];
     next[qi] = v;
     setAns(next);
-    const finished = qs.every((_, i) => next[i] !== undefined);
+    const finished = curQs.every((_, i) => next[i] !== undefined);
     if (finished) {
       stopSpeaking();
       setPlaying(false);
-      const right = qs.filter((q, i) => (q.judge ? next[i] === q.ans : next[i] === q.ansPos)).length;
-      setScore(s => ({ ok: s.ok + right, n: s.n + qs.length }));
-      setRes(r => ({ ...r, [e.id]: right === qs.length ? 1 : 0 }));
+      const right = curQs.filter((q, i) => (q.judge ? next[i] === q.ans : next[i] === q.ansPos)).length;
+      setScore(s => ({ ok: s.ok + right, n: s.n + curQs.length }));
+      setRes(r => ({ ...r, [e.id]: right === curQs.length ? 1 : 0 }));
     }
   };
 
@@ -121,7 +134,7 @@ export default function ListeningView({ defaultLevel = 4 }) {
 
   // keyboard: Spasi/R putar, 1–4 jawab pertanyaan yang belum dijawab (bagian 1: 1 = benar, 2 = salah), Enter lanjut
   const handlers = useRef();
-  handlers.current = { play, choose, qs, ans, done, next };
+  handlers.current = { play, choose, qs: curQs, ans, done, next };
   useEffect(() => {
     const onKey = ev => {
       if (["SELECT", "INPUT", "TEXTAREA"].includes(ev.target.tagName)) return;
@@ -212,10 +225,10 @@ export default function ListeningView({ defaultLevel = 4 }) {
           )}
 
           {/* bagian 2/3: opsi tercetak, pertanyaan dibacakan */}
-          {e.part > 1 && qs.map((q, qi) => (
+          {e.part > 1 && curQs.map((q, qi) => (
             <div className="lis-q" key={qi}>
               <div className="lis-qhead">
-                {qs.length > 1 && <b>{qi + 1}.</b>} {(showQ || done) ? q.q : <span className="muted">{t.lis.qHidden}</span>}
+                {curQs.length > 1 && <b>{qi + 1}.</b>} {(showQ || done) ? q.q : <span className="muted">{t.lis.qHidden}</span>}
                 {done && <span className="lis-qt"> — {tr(q.qt)}</span>}
               </div>
               <div className={"lis-opts" + (q.opts.length === 3 ? " n3" : "")}>
@@ -236,7 +249,7 @@ export default function ListeningView({ defaultLevel = 4 }) {
           {done && (
             <div className="ord-result">
               <div className="ord-verdict">
-                {qs.every((q, i) => (q.judge ? ans[i] === q.ans : ans[i] === q.ansPos)) ? <><Icon name="check" /> {t.lis.right}</> : t.lis.wrong}
+                {curQs.every((q, i) => (q.judge ? ans[i] === q.ans : ans[i] === q.ansPos)) ? <><Icon name="check" /> {t.lis.right}</> : t.lis.wrong}
               </div>
               <div className="lis-script">
                 <div className="mono lis-label">{t.lis.script}</div>

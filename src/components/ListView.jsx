@@ -1,7 +1,7 @@
 import { Fragment, useDeferredValue, useMemo, useState } from "react";
 import { useLang, meaning } from "../lib/i18n.jsx";
 import { enLabel } from "../data/en.js";
-import { SpeakButton } from "../lib/speech.jsx";
+import { SpeakButton, sayText } from "../lib/speech.jsx";
 import { MoreExamples } from "../lib/examples.jsx";
 
 const SEP = /[\s'’·\-]/g;
@@ -102,7 +102,7 @@ export default function ListView({ lessons, pool = lessons, ver, multi: multiSel
                     <div key={w.k} className={"row " + (prog[w.k] || "")}>
                       <span className="n">{w.n}</span>
                       <div>
-                        <div className="h">{w.h} <SpeakButton text={w.h} label={t.listen} className="inline" /></div>
+                        <div className="h">{w.h} <SpeakButton text={sayText(w)} label={t.listen} className="inline" /></div>
                         <div className="p">{w.p}</div>
                       </div>
                       <div className="m">

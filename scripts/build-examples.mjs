@@ -112,7 +112,13 @@ if (process.argv[3] === "--test") {
 }
 
 // ---------- gabungkan batch ----------
+// --append: kalimat baru ditambahkan ke public/examples yang sudah ada (kalimat yang sama persis dilewati)
+const APPEND = process.argv.includes("--append");
 const byLevel = { 1: {}, 2: {}, 3: {}, 4: {} };
+if (APPEND) for (const lv of [1, 2, 3, 4]) {
+  const f = join(outDir, `hsk${lv}.json`);
+  if (existsSync(f)) byLevel[lv] = JSON.parse(readFileSync(f, "utf8"));
+}
 let words = 0, sentences = 0;
 const missing = [];
 for (const f of readdirSync(join(src, "batches")).filter(f => f.endsWith(".json")).sort()) {
@@ -123,8 +129,18 @@ for (const f of readdirSync(join(src, "batches")).filter(f => f.endsWith(".json"
   for (const w of batch.words) {
     const ex = out[w.h];
     if (!Array.isArray(ex) || !ex.length) continue;
-    byLevel[batch.level][w.h] = ex.map(([zh, id, en]) => [zh, toPinyin(zh), id, en]);
-    words++; sentences += ex.length;
+    const fresh = ex.map(([zh, id, en]) => [zh, toPinyin(zh), id, en]);
+    if (APPEND) {
+      const old = byLevel[batch.level][w.h] || [];
+      const seen = new Set(old.map(s => s[0]));
+      const add = fresh.filter(s => !seen.has(s[0]) && seen.add(s[0]));
+      byLevel[batch.level][w.h] = [...old, ...add];
+      sentences += add.length;
+    } else {
+      byLevel[batch.level][w.h] = fresh;
+      sentences += ex.length;
+    }
+    words++;
   }
 }
 for (const lv of [1, 2, 3, 4]) writeFileSync(join(outDir, `hsk${lv}.json`), JSON.stringify(byLevel[lv]));

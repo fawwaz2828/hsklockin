@@ -16,7 +16,9 @@ export default function MemeTrail({ target }) {
     const zone = target.current;
     const host = layer.current;
     if (!zone || !host || !MEMES.length) return;
-    if (prefersReducedMotion() || window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+    // laptop layar sentuh sering melapor "pointer: coarse" walau ada touchpad/mouse,
+    // jadi cukup cek apakah ADA perangkat yang bisa hover; HP murni tetap dilewati
+    if (prefersReducedMotion() || !window.matchMedia("(any-hover: hover)").matches) return;
 
     // muat semua foto lebih dulu supaya tidak berkedip saat pertama muncul
     MEMES.forEach(src => { new Image().src = src; });

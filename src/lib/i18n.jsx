@@ -3,17 +3,18 @@ import { getItem, setItem } from "./storage.js";
 
 const DICT = {
   id: {
-    tagline: "Flashcard HSK 1–4, no cap",
-    statement: ["Lock in HSK 1–4,", "satu kartu dulu aja"],
+    tagline: "Flashcard HSK 1–4",
+    statement: ["Belajar HSK 1–4,", "satu kartu demi satu kartu"],
     desc: n =>
-      `${n} kosakata HSK 1–4 (versi 2.0 & 3.0) udah dibagi per lesson, jadi gak bikin pusing. Tiap kata lengkap: hanzi, pinyin, arti, plus contoh kalimat. Ada flashcard buat ngapalin, kuis biar gak cuma ngerasa bisa, sama daftar kata buat ngecek. Progres kamu ke-save otomatis di browser, tinggal gas.`,
-    start: "Gas, lock in",
-    beijing: "Jam Beijing rn",
+      `${n} kosakata HSK 1–4 (versi 2.0 & 3.0), dikelompokkan per lesson. Setiap kata dilengkapi hanzi, pinyin, arti, dan contoh kalimat. Latihannya ada flashcard, kuis, menyimak, dan susun kalimat. Progres tersimpan otomatis di browser.`,
+    start: "Mulai belajar", mockTest: "Mock test HSK",
+    beijing: "Waktu Beijing",
     lessonsWords: (l, w) => `${l} lesson · ${w} kata`,
     home: "Beranda",
-    views: { cards: "Flashcard", review: "Ulang", quiz: "Kuis", listen: "Menyimak", order: "Susun", list: "Daftar kata" },
-    soloTitle: { listen: "Menyimak", order: "Susun kalimat" },
-    soloSub: { listen: "Soal dengar gaya ujian HSK 1–4 · pilih level & bagian di bawah", order: "Latihan HSK 4 书写 bagian 1 · pilih pola di bawah" },
+    views: { cards: "Flashcard", review: "Ulang", quiz: "Kuis", listen: "Menyimak", order: "Susun", exam: "Ujian", list: "Daftar kata" },
+    soloTitle: { listen: "Menyimak", order: "Susun kalimat", exam: "Mock test HSK" },
+    soloSub: { listen: "Soal dengar gaya ujian HSK 1–4 · pilih level & bagian di bawah", order: "Semua pola tata bahasa HSK 1–4 · pilih pola di bawah", exam: "Soal contoh HSK resmi · kerjakan, lalu dinilai otomatis (hanya di laptop ini)" },
+    exam: { none: "Belum ada soal. Taruh file MP3 & PDF di src/exam/<nama soal>/.", noAudio: "Soal ini belum punya file audio.", openPdf: "Buka PDF", private: "pribadi · tidak di-push" },
     lis: {
       parts: ["Bagian 1 · 判断对错", "Bagian 2 · Dialog pendek", "Bagian 3 · Dialog panjang & bacaan"],
       task: [
@@ -29,7 +30,7 @@ const DICT = {
       note: "Soal latihan buatan sendiri dengan gaya HSK (bukan soal ujian asli); audio memakai suara Mandarin bawaan browser (Edge punya suara pria & wanita paling natural).",
     },
     ord: {
-      task: "Susun potongan berikut menjadi kalimat yang benar (HSK 4 书写 bagian 1).",
+      task: "Susun potongan berikut menjadi kalimat yang benar.",
       allTopics: n => `Semua pola (${n} soal)`, hint: "Tampilkan arti",
       placeholder: "Klik potongan di bawah sesuai urutan…", yourAnswer: "Jawabanmu",
       check: "Cek", clear: "Hapus", skip: "Lewati",
@@ -94,17 +95,18 @@ const DICT = {
     lessonCount: n => `${n} lesson`,
   },
   en: {
-    tagline: "HSK 1–4 flashcards, no cap",
-    statement: ["Lock in on HSK 1–4,", "one card at a time"],
+    tagline: "HSK 1–4 flashcards",
+    statement: ["Learn HSK 1–4,", "one card at a time"],
     desc: n =>
-      `${n} HSK 1–4 words (2.0 & 3.0 syllabus), sorted by lesson so you don't spiral. Every word comes with hanzi, pinyin, meaning and an example sentence. Flashcards to memorise, quizzes to keep you honest, and a word list for the receipts. Your progress saves itself in your browser, so just lock in.`,
-    start: "Let's lock in",
-    beijing: "Beijing time rn",
+      `${n} HSK 1–4 words (2.0 & 3.0 syllabus), grouped by lesson. Each word comes with hanzi, pinyin, meaning and example sentences. Practise with flashcards, quizzes, listening and sentence building. Your progress is saved automatically in your browser.`,
+    start: "Start learning", mockTest: "HSK mock test",
+    beijing: "Beijing time",
     lessonsWords: (l, w) => `${l} lessons · ${w} words`,
     home: "Home",
-    views: { cards: "Flashcards", review: "Review", quiz: "Quiz", listen: "Listening", order: "Word order", list: "Word list" },
-    soloTitle: { listen: "Listening", order: "Word order" },
-    soloSub: { listen: "HSK-style listening for HSK 1–4 · choose a level & part below", order: "HSK 4 writing, part 1 · choose a pattern below" },
+    views: { cards: "Flashcards", review: "Review", quiz: "Quiz", listen: "Listening", order: "Word order", exam: "Exam", list: "Word list" },
+    soloTitle: { listen: "Listening", order: "Word order", exam: "HSK mock test" },
+    soloSub: { listen: "HSK-style listening for HSK 1–4 · choose a level & part below", order: "Every HSK 1–4 grammar pattern · choose a pattern below", exam: "Official HSK sample papers · take them and get auto-marked (this laptop only)" },
+    exam: { none: "No papers yet. Put MP3 & PDF files in src/exam/<paper name>/.", noAudio: "This paper has no audio file yet.", openPdf: "Open PDF", private: "private · not pushed" },
     lis: {
       parts: ["Part 1 · 判断对错", "Part 2 · Short dialogues", "Part 3 · Long dialogues & passages"],
       task: [
@@ -120,7 +122,7 @@ const DICT = {
       note: "Original HSK-style practice items (not real exam questions); audio uses the browser's Mandarin voice (Edge has the most natural male & female voices).",
     },
     ord: {
-      task: "Put the pieces in order to make a correct sentence (HSK 4 writing, part 1).",
+      task: "Put the pieces in order to make a correct sentence.",
       allTopics: n => `All patterns (${n} questions)`, hint: "Show meaning",
       placeholder: "Click the pieces below in order…", yourAnswer: "Your answer",
       check: "Check", clear: "Clear", skip: "Skip",
