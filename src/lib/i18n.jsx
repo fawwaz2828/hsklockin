@@ -11,10 +11,23 @@ const DICT = {
     beijing: "Waktu Beijing",
     lessonsWords: (l, w) => `${l} lesson · ${w} kata`,
     home: "Beranda",
-    views: { cards: "Flashcard", review: "Ulang", quiz: "Kuis", listen: "Menyimak", order: "Susun", exam: "Ujian", list: "Daftar kata" },
-    soloTitle: { listen: "Menyimak", order: "Susun kalimat", exam: "Mock test HSK" },
-    soloSub: { listen: "Soal dengar gaya ujian HSK 1–4 · pilih level & bagian di bawah", order: "Semua pola tata bahasa HSK 1–4 · pilih pola di bawah", exam: "Soal contoh HSK resmi · kerjakan, lalu dinilai otomatis (hanya di laptop ini)" },
+    pickLesson: "Ubah versi, level & lesson",
+    menu: "Menu", closeMenu: "Tutup menu",
+    hideFilter: "Sembunyikan filter", showFilter: "Tampilkan filter",
+    views: { cards: "Flashcard", review: "Ulang", quiz: "Kuis", listen: "Menyimak", read: "Membaca", order: "Susun", exam: "Ujian", list: "Daftar kata" },
+    soloTitle: { listen: "Menyimak", read: "Membaca", order: "Susun kalimat", exam: "Mock test HSK" },
+    soloSub: { listen: "Soal dengar gaya ujian HSK 1–4 · pilih level & bagian di bawah", read: "Latihan 阅读 HSK 1–4 (HSK 4: 选词填空 · 阅读理解 · 选句填空) · blok hanzi untuk melihat pinyin & artinya", order: "Semua pola tata bahasa HSK 1–4 · pilih pola di bawah", exam: "Soal contoh HSK resmi · kerjakan, lalu dinilai otomatis (hanya di laptop ini)" },
     exam: { none: "Belum ada soal. Taruh file MP3 & PDF di src/exam/<nama soal>/.", noAudio: "Soal ini belum punya file audio.", openPdf: "Buka PDF", private: "pribadi · tidak di-push" },
+    gloss: {
+      title: "Pinyin & arti", listen: "Dengarkan", close: "Tutup",
+      tip: "Blok hanzi mana pun untuk melihat pinyin & artinya",
+      noMeaning: "di luar kosakata HSK 1–4", source: "Arti dari kosakata HSK 1–4 · pinyin otomatis",
+    },
+    read: {
+      pinyin: "Pinyin", translation: "Terjemahan", listen: "Bacakan", part: "Bagian", allParts: "Semua bagian",
+      mastered: (k, n) => `${k} / ${n} dikuasai`, session: (k, n) => `sesi ini ${k}/${n}`,
+      note: "Soal latihan buatan sendiri mengikuti format HSK (bukan soal ujian asli); semua kata ada di kosakata HSK 1–4. Pinyin dibuat otomatis, jadi sesekali bisa keliru untuk huruf yang punya beberapa bacaan.",
+    },
     lis: {
       parts: ["Bagian 1 · 判断对错", "Bagian 2 · Dialog pendek", "Bagian 3 · Dialog panjang & bacaan"],
       task: [
@@ -103,10 +116,23 @@ const DICT = {
     beijing: "Beijing time",
     lessonsWords: (l, w) => `${l} lessons · ${w} words`,
     home: "Home",
-    views: { cards: "Flashcards", review: "Review", quiz: "Quiz", listen: "Listening", order: "Word order", exam: "Exam", list: "Word list" },
-    soloTitle: { listen: "Listening", order: "Word order", exam: "HSK mock test" },
-    soloSub: { listen: "HSK-style listening for HSK 1–4 · choose a level & part below", order: "Every HSK 1–4 grammar pattern · choose a pattern below", exam: "Official HSK sample papers · take them and get auto-marked (this laptop only)" },
+    pickLesson: "Change version, level & lesson",
+    menu: "Menu", closeMenu: "Close menu",
+    hideFilter: "Hide filters", showFilter: "Show filters",
+    views: { cards: "Flashcards", review: "Review", quiz: "Quiz", listen: "Listening", read: "Reading", order: "Word order", exam: "Exam", list: "Word list" },
+    soloTitle: { listen: "Listening", read: "Reading", order: "Word order", exam: "HSK mock test" },
+    soloSub: { listen: "HSK-style listening for HSK 1–4 · choose a level & part below", read: "HSK 1–4 阅读 practice (HSK 4: 选词填空 · 阅读理解 · 选句填空) · select any hanzi to see its pinyin & meaning", order: "Every HSK 1–4 grammar pattern · choose a pattern below", exam: "Official HSK sample papers · take them and get auto-marked (this laptop only)" },
     exam: { none: "No papers yet. Put MP3 & PDF files in src/exam/<paper name>/.", noAudio: "This paper has no audio file yet.", openPdf: "Open PDF", private: "private · not pushed" },
+    gloss: {
+      title: "Pinyin & meaning", listen: "Listen", close: "Close",
+      tip: "Select any hanzi to see its pinyin & meaning",
+      noMeaning: "not in the HSK 1–4 word list", source: "Meanings from the HSK 1–4 word list · automatic pinyin",
+    },
+    read: {
+      pinyin: "Pinyin", translation: "Translation", listen: "Read aloud", part: "Part", allParts: "All parts",
+      mastered: (k, n) => `${k} / ${n} mastered`, session: (k, n) => `this session ${k}/${n}`,
+      note: "Original practice items in the HSK format (not real exam questions); every word is in the HSK 1–4 word list. Pinyin is generated automatically, so characters with several readings may occasionally be wrong.",
+    },
     lis: {
       parts: ["Part 1 · 判断对错", "Part 2 · Short dialogues", "Part 3 · Long dialogues & passages"],
       task: [

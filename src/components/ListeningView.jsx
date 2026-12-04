@@ -208,7 +208,7 @@ export default function ListeningView({ defaultLevel = 4 }) {
           {/* bagian 1: pernyataan ★ tercetak di lembar soal */}
           {e.part === 1 && (
             <div className="lis-q">
-              <div className="lis-stmt">★ {it.stmt}</div>
+              <div className="lis-stmt" data-gloss>★ {it.stmt}</div>
               <div className="lis-opts judge">
                 {[true, false].map((v, k) => {
                   let cls = "opt";
@@ -227,7 +227,7 @@ export default function ListeningView({ defaultLevel = 4 }) {
           {/* bagian 2/3: opsi tercetak, pertanyaan dibacakan */}
           {e.part > 1 && curQs.map((q, qi) => (
             <div className="lis-q" key={qi}>
-              <div className="lis-qhead">
+              <div className="lis-qhead" data-gloss>
                 {curQs.length > 1 && <b>{qi + 1}.</b>} {(showQ || done) ? q.q : <span className="muted">{t.lis.qHidden}</span>}
                 {done && <span className="lis-qt"> — {tr(q.qt)}</span>}
               </div>
@@ -251,8 +251,9 @@ export default function ListeningView({ defaultLevel = 4 }) {
               <div className="ord-verdict">
                 {curQs.every((q, i) => (q.judge ? ans[i] === q.ans : ans[i] === q.ansPos)) ? <><Icon name="check" /> {t.lis.right}</> : t.lis.wrong}
               </div>
-              <div className="lis-script">
+              <div className="lis-script" data-gloss>
                 <div className="mono lis-label">{t.lis.script}</div>
+                <div className="gloss-tip"><Icon name="pen" /> {t.gloss.tip}</div>
                 {e.part === 1 ? <p>{it.text}</p> : it.lines.map(([who, text], i) => (
                   <p key={i}>{who && <b className="lis-who">{who}：</b>}{text}</p>
                 ))}

@@ -5,9 +5,9 @@ import Study from "./components/Study.jsx";
 import ExamPage from "./components/ExamPage.jsx";
 import { HAS_EXAM } from "./components/ExamView.jsx";
 
-// Routing sederhana lewat hash: #/  ·  #/flashcard  ·  #/ulang  ·  #/kuis  ·  #/simak  ·  #/susun  ·  #/ujian  ·  #/daftar
-const ROUTES = { flashcard: "cards", ulang: "review", kuis: "quiz", simak: "listen", susun: "order", ujian: "exam", daftar: "list" };
-const VIEW_TO_ROUTE = { cards: "flashcard", review: "ulang", quiz: "kuis", listen: "simak", order: "susun", exam: "ujian", list: "daftar" };
+// Routing sederhana lewat hash: #/  ·  #/flashcard  ·  #/ulang  ·  #/kuis  ·  #/simak  ·  #/baca  ·  #/susun  ·  #/ujian  ·  #/daftar
+const ROUTES = { flashcard: "cards", ulang: "review", kuis: "quiz", simak: "listen", baca: "read", susun: "order", ujian: "exam", daftar: "list" };
+const VIEW_TO_ROUTE = { cards: "flashcard", review: "ulang", quiz: "kuis", listen: "simak", read: "baca", order: "susun", exam: "ujian", list: "daftar" };
 
 const readRoute = () => {
   const v = ROUTES[window.location.hash.replace(/^#\/?/, "")] || null;

@@ -12,7 +12,7 @@ export const cloudEnabled = !!(URL_ && KEY_);
 const sb = cloudEnabled ? createClient(URL_, KEY_, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true } }) : null;
 
 /** Kunci localStorage yang disinkron (pengaturan tampilan tetap per perangkat). */
-const SYNC = ["hsk4-flash-progress", "hsk-srs", "hsk-stats", "hsk-listen", "hsk-order", "hsk-stamps"];
+const SYNC = ["hsk4-flash-progress", "hsk-srs", "hsk-stats", "hsk-listen", "hsk-read", "hsk-order", "hsk-stamps"];
 const TABLE = "progress";
 export const SYNC_EVENT = "hsk-synced"; // dikirim setelah data cloud digabung ke localStorage
 
@@ -56,6 +56,7 @@ const MERGE = {
   },
   // hasil latihan: pernah benar (1) menang
   "hsk-listen": (a, b) => { const o = { ...b, ...a }; for (const k in b) if (b[k] === 1) o[k] = 1; return o; },
+  "hsk-read": (a, b) => { const o = { ...b, ...a }; for (const k in b) if (b[k] === 1) o[k] = 1; return o; },
   "hsk-order": (a, b) => { const o = { ...b, ...a }; for (const k in b) if (b[k] === 1) o[k] = 1; return o; },
   "hsk-stamps": (a, b) => ({ p: maxMap(a.p, b.p), s: maxMap(a.s, b.s) }),
 };

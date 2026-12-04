@@ -12,6 +12,8 @@ import ListView from "./ListView.jsx";
 import ReviewView from "./ReviewView.jsx";
 import OrderView from "./OrderView.jsx";
 import ListeningView from "./ListeningView.jsx";
+import ReadingView from "./ReadingView.jsx";
+import SelectionGloss from "./SelectionGloss.jsx";
 import { loadSrs, saveSrs, today, isDue } from "../lib/srs.js";
 import { logActivity, markLearned } from "../lib/stats.js";
 import { changedKeys, stamp } from "../lib/stamps.js";
@@ -45,7 +47,7 @@ function initialSel(set) {
   return picked.length ? picked : [ids.includes(3) ? 3 : ids[0]];
 }
 
-const VIEWS = ["cards", "review", "quiz", "listen", "order", "list"];
+const VIEWS = ["cards", "review", "quiz", "listen", "read", "order", "list"];
 
 /** Tab dengan blok merah yang meluncur ke tab aktif. */
 function Tabs({ view, setView, due }) {
@@ -59,8 +61,11 @@ function Tabs({ view, setView, due }) {
     };
     measure();
     document.fonts?.ready.then(measure);
+    // ukur ulang setiap kali lebar tab berubah (font serif selesai dimuat, layout navbar berganti)
+    const ro = new ResizeObserver(measure);
+    wrap.current?.querySelectorAll("button").forEach(b => ro.observe(b));
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => { ro.disconnect(); window.removeEventListener("resize", measure); };
   }, [view, lang, due > 0]);
   return (
     <div className="tabs" role="tablist" ref={wrap}>
@@ -71,6 +76,43 @@ function Tabs({ view, setView, due }) {
           {v === "review" && due > 0 && <span className="tab-badge">{due}</span>}
         </button>
       ))}
+    </div>
+  );
+}
+
+/** Menu hamburger untuk HP: semua halaman belajar + beranda, bahasa, tema. */
+function MobileMenu({ view, setView, due }) {
+  const { t } = useLang();
+  const [open, setOpen] = useState(false);
+  const wrap = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = e => e.key === "Escape" && setOpen(false);
+    const onDown = e => { if (!wrap.current?.contains(e.target)) setOpen(false); }; // ketuk di luar menu => tutup
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { window.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [open]);
+  const pick = v => { setOpen(false); setView(v); };
+  return (
+    <div className="menu-wrap" ref={wrap}>
+      <button className={"menu-btn" + (open ? " open" : "")} aria-expanded={open} aria-controls="mobile-menu"
+        aria-label={open ? t.closeMenu : t.menu} onClick={() => setOpen(o => !o)}>
+        <Icon name={open ? "x" : "menu"} />
+        {!open && due > 0 && <span className="menu-dot" />}
+      </button>
+      {open && (
+        <nav className="mobile-menu" id="mobile-menu">
+          {VIEWS.map(v => (
+            <button key={v} className={"menu-item" + (view === v ? " on" : "")} aria-current={view === v ? "page" : undefined} onClick={() => pick(v)}>
+              {t.views[v]}
+              {v === "review" && due > 0 && <span className="tab-badge">{due}</span>}
+            </button>
+          ))}
+          <a href="#/" className="menu-item menu-home" onClick={() => setOpen(false)}><Icon name="arrowLeft" /> {t.home}</a>
+          <div className="menu-toggles"><LangSwitch /><ThemeSwitch /></div>
+        </nav>
+      )}
     </div>
   );
 }
@@ -87,6 +129,10 @@ export default function Study({ view, setView }) {
   const [combine, setCombine] = useState(() => getItem(KEYS.combine) === "1");
   const [prog, setProg] = useState(loadProgress);
   const [srs, setSrs] = useState(loadSrs);
+  const [pickOpen, setPickOpen] = useState(false);
+  // desktop: panel filter HSK bisa disembunyikan (diingat browser)
+  const [filterHidden, setFilterHidden] = useState(() => getItem("hsk-filter-hidden") === "1");
+  useEffect(() => { setItem("hsk-filter-hidden", filterHidden ? "1" : "0"); }, [filterHidden]);
   const [hzFont, setHzFont] = useState(() => (getItem("hsk-hz-font") === "system" ? "system" : "serif"));
 
   useGSAP(() => {
@@ -192,17 +238,19 @@ export default function Study({ view, setView }) {
     : single ? lessonName(single, t)
     : picked.length <= 4 ? picked.map(short).join(" + ") : t.lessonCount(picked.length);
 
-  // Menyimak & Susun punya pilihan sendiri (level/bagian, pola) dan tidak memakai versi/level/lesson di samping
-  const solo = view === "listen" || view === "order";
+  // Menyimak, Membaca & Susun punya pilihan sendiri (level/bagian, pola) dan tidak memakai versi/level/lesson di samping
+  const solo = view === "listen" || view === "read" || view === "order";
 
   return (
     <section className={"study hz-" + hzFont} ref={root}>
       <header className="topbar">
         <a href="#/" className="mini-mark">HSKLOCKIN</a>
+        <nav className="topbar-nav"><Tabs view={view} setView={setView} due={due} /></nav>
         <div className="topbar-right">
           <div className="toggles"><LangSwitch /><ThemeSwitch /></div>
           <a href="#/" className="back-link"><Icon name="arrowLeft" /> {t.home}</a>
           <AccountButton />
+          <MobileMenu view={view} setView={setView} due={due} />
         </div>
       </header>
       <div className="container">
@@ -224,13 +272,23 @@ export default function Study({ view, setView }) {
               </>
             )}
           </div>
-          <Tabs view={view} setView={setView} due={due} />
+          {!solo && (
+            <button className={"filter-toggle" + (filterHidden ? "" : " on")} aria-pressed={!filterHidden}
+              onClick={() => setFilterHidden(h => !h)}>
+              <Icon name="sliders" /> {filterHidden ? t.showFilter : t.hideFilter}
+            </button>
+          )}
         </div>
 
         <StatsBar prog={prog} />
 
-        <div className={"study-layout" + (solo ? " solo" : "")}>
-          {!solo && <aside>
+        <div className={"study-layout" + (solo ? " solo" : "") + (!solo && filterHidden ? " nofilter" : "")}>
+          {!solo && <aside className={pickOpen ? "open" : ""}>
+            {/* di HP panel pilihan dilipat supaya kartu langsung terlihat */}
+            <button className="pick-toggle" aria-expanded={pickOpen} onClick={() => setPickOpen(o => !o)}>
+              <span>{t.pickLesson}</span>
+              <Icon name="chevron" className={pickOpen ? "open" : ""} />
+            </button>
             <LessonBar
               curSet={curSet} lessons={setLessons} sel={sel} all={all} allCur={allCur} combine={combine}
               picked={picked}
@@ -250,11 +308,14 @@ export default function Study({ view, setView }) {
             )}
             {view === "order" && <OrderView />}
             {view === "listen" && <ListeningView defaultLevel={+lv} />}
+            {view === "read" && <ReadingView defaultLevel={+lv} />}
             {view === "quiz" && <QuizView key={deckKey} words={words} updateProg={updateProg} />}
             {view === "list" && <ListView lessons={picked} pool={verLessons} ver={VERS[ver]} multi={multi} prog={prog} />}
           </div>
         </div>
       </div>
+      {/* blok hanzi di Menyimak & Membaca → pinyin & arti */}
+      <SelectionGloss />
     </section>
   );
 }

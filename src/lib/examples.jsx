@@ -45,7 +45,9 @@ export function MoreExamples({ h, compact = false }) {
   const [open, setOpen] = useState(false);
   const list = useExamples(h, open);
   return (
-    <div className={"more-ex" + (compact ? " compact" : "")} onClick={e => e.stopPropagation()} data-lenis-prevent>
+    <div className={"more-ex" + (compact ? " compact" : "")} onClick={e => e.stopPropagation()}
+      /* hanya di kartu (yang punya scroll sendiri); di daftar kata ini bikin scroll halaman tersendat */
+      data-lenis-prevent={compact ? undefined : ""}>
       <button type="button" className="more-ex-btn" aria-expanded={open} onClick={() => setOpen(o => !o)}>
         <Icon name="chevron" className={open ? "open" : ""} /> {t.moreEx}
       </button>
