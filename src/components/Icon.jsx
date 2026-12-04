@@ -19,6 +19,15 @@ const PATHS = {
   // kura-kura: tempurung, kepala, kaki — untuk "pelan"
   slow: <><path d="M3.5 15.5a7 7 0 0 1 14 0z" /><path d="M7.5 15.5v3M13.5 15.5v3" /><path d="M17.5 13.5h1.5a2 2 0 0 0 0-4h-.5" /><path d="M6 12l2-3.5h5l2 3.5" /></>,
   done: <><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6" /></>,
+  // ikon tab navbar
+  cards: <><rect x="3" y="7" width="13" height="14" rx="2" /><path d="M8 3.5h11a2 2 0 0 1 2 2V16" /></>,
+  review: <><path d="M20 12a8 8 0 1 1-2.4-5.7" /><path d="M20 4v4.5h-4.5" /><path d="M12 8v4l2.5 2" /></>,
+  quiz: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" /><path d="M12 17.2v.1" /></>,
+  headphones: <><path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="3" y="14" width="4.5" height="6.5" rx="1.5" /><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5" /></>,
+  openBook: <><path d="M12 6.5C10 5 7 4.5 3 5v13.5c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z" /><path d="M12 6.5V20" /></>,
+  similar: <><rect x="3" y="3" width="12" height="12" rx="2" /><rect x="9" y="9" width="12" height="12" rx="2" /></>,
+  order: <><rect x="3" y="4" width="11" height="4.5" rx="1.2" /><rect x="7" y="10" width="14" height="4.5" rx="1.2" /><rect x="3" y="16" width="8" height="4.5" rx="1.2" /></>,
+  list: <><path d="M9 6h11M9 12h11M9 18h11" /><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" strokeWidth="2.6" /></>,
 };
 
 export default function Icon({ name, size = "1em", className = "", title }) {

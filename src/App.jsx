@@ -6,8 +6,8 @@ import ExamPage from "./components/ExamPage.jsx";
 import { HAS_EXAM } from "./components/ExamView.jsx";
 
 // Routing sederhana lewat hash: #/  ·  #/flashcard  ·  #/ulang  ·  #/kuis  ·  #/simak  ·  #/baca  ·  #/susun  ·  #/ujian  ·  #/daftar
-const ROUTES = { flashcard: "cards", ulang: "review", kuis: "quiz", simak: "listen", baca: "read", susun: "order", ujian: "exam", daftar: "list" };
-const VIEW_TO_ROUTE = { cards: "flashcard", review: "ulang", quiz: "kuis", listen: "simak", read: "baca", order: "susun", exam: "ujian", list: "daftar" };
+const ROUTES = { flashcard: "cards", ulang: "review", kuis: "quiz", simak: "listen", baca: "read", mirip: "similar", susun: "order", ujian: "exam", daftar: "list" };
+const VIEW_TO_ROUTE = { cards: "flashcard", review: "ulang", quiz: "kuis", listen: "simak", read: "baca", similar: "mirip", order: "susun", exam: "ujian", list: "daftar" };
 
 const readRoute = () => {
   const v = ROUTES[window.location.hash.replace(/^#\/?/, "")] || null;

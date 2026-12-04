@@ -13,6 +13,7 @@ import ReviewView from "./ReviewView.jsx";
 import OrderView from "./OrderView.jsx";
 import ListeningView from "./ListeningView.jsx";
 import ReadingView from "./ReadingView.jsx";
+import SimilarView from "./SimilarView.jsx";
 import SelectionGloss from "./SelectionGloss.jsx";
 import { loadSrs, saveSrs, today, isDue } from "../lib/srs.js";
 import { logActivity, markLearned } from "../lib/stats.js";
@@ -47,9 +48,12 @@ function initialSel(set) {
   return picked.length ? picked : [ids.includes(3) ? 3 : ids[0]];
 }
 
-const VIEWS = ["cards", "review", "quiz", "listen", "read", "order", "list"];
+const VIEWS = ["cards", "review", "quiz", "listen", "read", "similar", "order", "list"];
 
 /** Tab dengan blok merah yang meluncur ke tab aktif. */
+/** Ikon tiap tab (navbar & menu HP). */
+const VIEW_ICON = { cards: "cards", review: "review", quiz: "quiz", listen: "headphones", read: "openBook", similar: "similar", order: "order", list: "list" };
+
 function Tabs({ view, setView, due }) {
   const { t, lang } = useLang();
   const wrap = useRef(null);
@@ -72,7 +76,7 @@ function Tabs({ view, setView, due }) {
       <span className="pill" style={pill} />
       {VIEWS.map(v => (
         <button key={v} role="tab" aria-selected={view === v} className={view === v ? "on" : ""} onClick={() => setView(v)}>
-          {t.views[v]}
+          <Icon name={VIEW_ICON[v]} className="tab-ico" />{t.views[v]}
           {v === "review" && due > 0 && <span className="tab-badge">{due}</span>}
         </button>
       ))}
@@ -105,7 +109,7 @@ function MobileMenu({ view, setView, due }) {
         <nav className="mobile-menu" id="mobile-menu">
           {VIEWS.map(v => (
             <button key={v} className={"menu-item" + (view === v ? " on" : "")} aria-current={view === v ? "page" : undefined} onClick={() => pick(v)}>
-              {t.views[v]}
+              <Icon name={VIEW_ICON[v]} className="tab-ico" />{t.views[v]}
               {v === "review" && due > 0 && <span className="tab-badge">{due}</span>}
             </button>
           ))}
@@ -239,7 +243,7 @@ export default function Study({ view, setView }) {
     : picked.length <= 4 ? picked.map(short).join(" + ") : t.lessonCount(picked.length);
 
   // Menyimak, Membaca & Susun punya pilihan sendiri (level/bagian, pola) dan tidak memakai versi/level/lesson di samping
-  const solo = view === "listen" || view === "read" || view === "order";
+  const solo = view === "listen" || view === "read" || view === "similar" || view === "order";
 
   return (
     <section className={"study hz-" + hzFont} ref={root}>
@@ -248,7 +252,6 @@ export default function Study({ view, setView }) {
         <nav className="topbar-nav"><Tabs view={view} setView={setView} due={due} /></nav>
         <div className="topbar-right">
           <div className="toggles"><LangSwitch /><ThemeSwitch /></div>
-          <a href="#/" className="back-link"><Icon name="arrowLeft" /> {t.home}</a>
           <AccountButton />
           <MobileMenu view={view} setView={setView} due={due} />
         </div>
@@ -309,6 +312,7 @@ export default function Study({ view, setView }) {
             {view === "order" && <OrderView />}
             {view === "listen" && <ListeningView defaultLevel={+lv} />}
             {view === "read" && <ReadingView defaultLevel={+lv} />}
+            {view === "similar" && <SimilarView />}
             {view === "quiz" && <QuizView key={deckKey} words={words} updateProg={updateProg} />}
             {view === "list" && <ListView lessons={picked} pool={verLessons} ver={VERS[ver]} multi={multi} prog={prog} />}
           </div>

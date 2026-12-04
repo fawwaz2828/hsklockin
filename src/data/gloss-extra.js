@@ -17,4 +17,12 @@ export const EXTRA = [
   ["下棋", "xià qí", "main catur", "play chess"],
   ["聊天", "liáotiān", "mengobrol", "chat"],
   ["春节", "Chūnjié", "Tahun Baru Imlek", "Spring Festival"],
+  ["曾经", "céngjīng", "pernah (dulu)", "once; ever"],
+  ["未来", "wèilái", "masa depan", "future"],
+  ["土", "tǔ", "tanah", "soil; earth"],
+  ["干燥", "gānzào", "kering", "dry"],
+  ["从头到尾", "cóng tóu dào wěi", "dari awal sampai akhir", "from beginning to end"],
+  ["怪不得", "guàibude", "pantas saja", "no wonder"],
+  ["家乡", "jiāxiāng", "kampung halaman", "hometown"],
+  ["合作", "hézuò", "bekerja sama", "cooperate"],
 ];
