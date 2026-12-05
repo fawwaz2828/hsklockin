@@ -29,6 +29,9 @@
   --f-hz-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
   /* font hanzi bawaan komputer: Windows, macOS, lalu cadangan */
   --f-hz-system: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --f-hz-sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  /* 楷体: font kuas bawaan (Windows/macOS), cadangan web font Ma Shan Zheng untuk HP */
+  --f-hz-kai: "KaiTi", "STKaiti", "Kaiti SC", "Ma Shan Zheng", serif;
   --f-hz: var(--f-hz-serif);
 
   --ease: cubic-bezier(0.455, 0.03, 0.515, 0.955);
@@ -114,7 +117,11 @@ button, select { font: inherit; color: inherit; }
 
 /* ---------- Font hanzi ---------- */
 .study.hz-system { --f-hz: var(--f-hz-system); }
-.study.hz-system .face .hz, .study.hz-system .q { font-weight: 400; }
+.study.hz-sans { --f-hz: var(--f-hz-sans); }
+.study.hz-kai { --f-hz: var(--f-hz-kai); }
+.study.hz-system .face .hz, .study.hz-system .q,
+.study.hz-sans .face .hz, .study.hz-sans .q,
+.study.hz-kai .face .hz, .study.hz-kai .q { font-weight: 400; }
 .font-switch { display: inline-flex; align-items: center; gap: 6px; }
 .font-switch .mono { font-size: 11px; color: var(--muted); }
 .hz-serif-sample { font-family: var(--f-hz-serif), var(--f-sans); }
@@ -139,7 +146,12 @@ button, select { font: inherit; color: inherit; }
 .home-text { grid-column: 2; max-width: 720px; }
 .statement { margin: 0; font-weight: 500; font-size: clamp(34px, 3.6vw, 64px); line-height: 0.95; letter-spacing: -0.04em; }
 .statement em { font-family: var(--f-serif); font-size: 1.12em; letter-spacing: -0.01em; }
-.desc { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; margin: 28px 0 32px; max-width: 600px; }
+.desc { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; margin: 22px 0 24px; max-width: 600px; }
+.feat-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.feat-list li { display: flex; gap: 8px; align-items: baseline; }
+.feat-list b { color: var(--ink, inherit); font-weight: 600; }
+.feat-ico { flex: none; color: var(--red); transform: translateY(2px); }
+@media (max-width: 560px) { .feat-list { grid-template-columns: 1fr; } }
 .desc b { font-weight: 600; }
 .home-cta { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
 .cta-note { color: var(--muted); font-size: 12px; }
@@ -878,3 +890,15 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--line); border-bottom-w
   .sim-q-hz { font-size: 56px; }
   .sim-seg button { padding-left: 10px; padding-right: 10px; }
 }
+
+/* ---------- Tombol kembali ke atas (tab Mirip) ---------- */
+.to-top {
+  position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 40;
+  width: 52px; height: 52px; display: grid; place-items: center;
+  border: 1px solid var(--red); background: var(--red); color: var(--on-red); font-size: 22px; cursor: pointer;
+  opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s, transform 0.25s var(--ease-out), background 0.2s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--red-2); }
+.to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: opacity 0.2s; transform: none; } }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import StrokeOrder from "./StrokeOrder.jsx";
+import HzFontSelect from "./HzFontSelect.jsx";
 import Icon from "./Icon.jsx";
 import { lnum, llevel } from "../data/lessons.js";
 import { shuffle, getItem, setItem } from "../lib/storage.js";
@@ -235,15 +236,7 @@ export default function CardView({ words, multi, prog, updateProg, srs, updateSr
           <option value="hzpy">{t.front.hzpy}</option>
           <option value="id">{t.front.id}</option>
         </select>
-        <div className="font-switch" role="group" aria-label={t.font.label}>
-          <span className="mono">{t.font.label}</span>
-          <button className={"chip hz-serif-sample" + (hzFont === "serif" ? " on" : "")} onClick={() => setHzFont("serif")}>
-            汉 {t.font.serif}
-          </button>
-          <button className={"chip hz-system-sample" + (hzFont === "system" ? " on" : "")} onClick={() => setHzFont("system")}>
-            汉 {t.font.system}
-          </button>
-        </div>
+        <HzFontSelect value={hzFont} onChange={setHzFont} />
         <button className={"chip" + (shuffled ? " on" : "")} onClick={onShuffle}>
           <ShuffleIcon /> {shuffled ? t.shuffled : t.shuffle}
         </button>

@@ -14,6 +14,7 @@ import OrderView from "./OrderView.jsx";
 import ListeningView from "./ListeningView.jsx";
 import ReadingView from "./ReadingView.jsx";
 import SimilarView from "./SimilarView.jsx";
+import { HZ_FONTS } from "./HzFontSelect.jsx";
 import SelectionGloss from "./SelectionGloss.jsx";
 import { loadSrs, saveSrs, today, isDue } from "../lib/srs.js";
 import { logActivity, markLearned } from "../lib/stats.js";
@@ -137,7 +138,7 @@ export default function Study({ view, setView }) {
   // desktop: panel filter HSK bisa disembunyikan (diingat browser)
   const [filterHidden, setFilterHidden] = useState(() => getItem("hsk-filter-hidden") === "1");
   useEffect(() => { setItem("hsk-filter-hidden", filterHidden ? "1" : "0"); }, [filterHidden]);
-  const [hzFont, setHzFont] = useState(() => (getItem("hsk-hz-font") === "system" ? "system" : "serif"));
+  const [hzFont, setHzFont] = useState(() => (HZ_FONTS.includes(getItem("hsk-hz-font")) ? getItem("hsk-hz-font") : "serif"));
 
   useGSAP(() => {
     if (prefersReducedMotion()) return;
@@ -312,7 +313,7 @@ export default function Study({ view, setView }) {
             {view === "order" && <OrderView />}
             {view === "listen" && <ListeningView defaultLevel={+lv} />}
             {view === "read" && <ReadingView defaultLevel={+lv} />}
-            {view === "similar" && <SimilarView />}
+            {view === "similar" && <SimilarView hzFont={hzFont} setHzFont={setHzFont} />}
             {view === "quiz" && <QuizView key={deckKey} words={words} updateProg={updateProg} />}
             {view === "list" && <ListView lessons={picked} pool={verLessons} ver={VERS[ver]} multi={multi} prog={prog} />}
           </div>

@@ -1,7 +1,9 @@
 // Tab "Mirip": 形近字 (hanzi yang bentuknya mirip) & 近义词 (kata yang artinya mirip) HSK 1–4.
 // Mode Pelajari: kartu per kelompok + tips membedakan. Mode Latihan: pilih hanzi/kata yang benar.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { HANZI, KATA } from "../data/mirip.js";
+import HzFontSelect from "./HzFontSelect.jsx";
 import { lookup } from "../lib/gloss.js";
 import { useLang } from "../lib/i18n.jsx";
 import { speak } from "../lib/speech.jsx";
@@ -205,7 +207,30 @@ function Practice({ kind, groups }) {
   );
 }
 
-export default function SimilarView() {
+// Tombol "kembali ke atas": muncul setelah halaman digulir cukup jauh (daftar kartu Mirip sangat panjang).
+function ToTop() {
+  const { t } = useLang();
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 900);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const up = () => {
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+  };
+  // portal ke <body>: induknya punya transform (animasi), yang membuat position:fixed ikut tergulir
+  return createPortal(
+    <button className={"to-top" + (show ? " show" : "")} onClick={up} aria-label={t.toTop} title={t.toTop} tabIndex={show ? 0 : -1}>
+      <Icon name="arrowUp" />
+    </button>,
+    document.body
+  );
+}
+
+export default function SimilarView({ hzFont, setHzFont }) {
   const { t } = useLang();
   const [kind, setKind] = useState(() => getItem("hsk-mirip-kind") || "hanzi");
   const [mode, setMode] = useState(() => getItem("hsk-mirip-mode") || "learn");
@@ -231,6 +256,7 @@ export default function SimilarView() {
           <option value="all">HSK 1–4</option>
           {[1, 2, 3].map(l => <option key={l} value={l}>{t.sim.upTo(l)}</option>)}
         </select>
+        {setHzFont && <HzFontSelect value={hzFont} onChange={setHzFont} />}
         <button className={"chip" + (mode === "learn" ? " on" : "")} onClick={() => setMode("learn")}>{t.sim.learn}</button>
         <button className={"chip" + (mode === "practice" ? " on" : "")} onClick={() => setMode("practice")}>{t.sim.practice}</button>
       </div>
@@ -245,6 +271,7 @@ export default function SimilarView() {
           <div className="sim-grid">
             {shown.map(g => (kind === "hanzi" ? <HanziCard key={g.id} g={g} /> : <KataCard key={g.id} g={g} />))}
           </div>
+          <ToTop />
         </section>
       ) : (
         <Practice key={kind + lv} kind={kind} groups={groups} />

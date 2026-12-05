@@ -7,6 +7,7 @@ import AccountButton from "./AccountButton.jsx";
 import RollButton from "./RollButton.jsx";
 import MemeTrail from "./MemeTrail.jsx";
 import { HAS_EXAM } from "./ExamView.jsx";
+import Icon from "./Icon.jsx";
 
 const WORD = "HSKLOCKIN".split("");
 
@@ -44,7 +45,7 @@ export default function Home() {
     if (firstLang.current) { firstLang.current = false; return; }
     if (prefersReducedMotion()) return;
     const split = SplitText.create(root.current.querySelector(".statement"), { type: "lines" });
-    gsap.from([...split.lines, root.current.querySelector(".desc")], {
+    gsap.from([...split.lines, root.current.querySelector(".desc"), root.current.querySelector(".feat-list")], {
       y: 12, opacity: 0, filter: "blur(10px)", duration: 0.5, ease: "power1.out", stagger: 0.08,
       onComplete: () => split.revert(),
     });
@@ -76,8 +77,12 @@ export default function Home() {
             <RollButton onClick={() => (window.location.hash = "/flashcard")}>{t.start}</RollButton>
             {/* hanya muncul kalau ada soal ujian lokal di src/exam (tidak ada di Vercel) */}
             {HAS_EXAM && <RollButton ghost onClick={() => (window.location.hash = "/ujian")}>{t.mockTest}</RollButton>}
-            <span className="cta-note mono">{t.views.cards} · {t.views.quiz} · {t.views.list}</span>
           </div>
+          <ul className="feat-list" key={"feat-" + lang}>
+            {t.features.map(([ico, name, txt]) => (
+              <li key={ico}><Icon name={ico} className="feat-ico" /><span><b>{name}</b> {txt}</span></li>
+            ))}
+          </ul>
         </div>
       </main>
 
