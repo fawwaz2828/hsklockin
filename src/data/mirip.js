@@ -7,6 +7,20 @@ export const HANZI = [
     { c: "已", p: "yǐ", id: "sudah", en: "already", w: "已经" },
     { c: "己", p: "jǐ", id: "diri sendiri", en: "oneself", w: "自己" },
   ], tip: ["己: garis kiri hanya dari tengah ke bawah, sudut kiri atas TERBUKA. 已: garis kiri naik SETENGAH ke celah atas.", "己: the left stroke only runs from the middle down, so the top-left is OPEN. 已: the left stroke rises HALFWAY into the top gap."] },
+  { id: "h-le", lv: 1, chars: [
+    { c: "了", p: "le / liǎo", id: "partikel selesai/perubahan", en: "completion particle", w: "了" },
+    { c: "子", p: "zǐ / zi", id: "anak; akhiran kata benda", en: "child; noun suffix", w: "儿子" },
+  ], tip: ["子 = 了 + garis datar melintang. 了 tidak punya garis datar.", "子 = 了 + a flat stroke across it. 了 has no flat stroke."] },
+  { id: "h-ji3", lv: 3, chars: [
+    { c: "季", p: "jì", id: "musim", en: "season", w: "季节" },
+    { c: "李", p: "lǐ", id: "plum; koper (行李); marga Li", en: "plum; luggage (行李); surname Li", w: "行李" },
+  ], tip: ["Bawahnya sama (子). 季: di atas 禾 (padi, ada goresan miring di atas 木) → musim panen. 李: di atas 木 (pohon) → buah plum.", "Same bottom (子). 季: 禾 on top (grain: 木 with a slanted stroke above) → harvest season. 李: 木 (tree) on top → plum."] },
+  { id: "h-gai", lv: 4, chars: [
+    { c: "该", p: "gāi", id: "seharusnya", en: "should", w: "应该" },
+    { c: "孩", p: "hái", id: "anak", en: "child", w: "孩子" },
+    { c: "刻", p: "kè", id: "seperempat jam; mengukir", en: "quarter hour; carve", w: "刻" },
+    { c: "咳", p: "ké", id: "batuk", en: "cough", w: "咳嗽" },
+  ], tip: ["Semua berisi 亥. 讠 kata → seharusnya, 子 anak → anak, 刂 pisau → mengukir, 口 mulut → batuk.", "All contain 亥. 讠 speech → should, 子 child → child, 刂 knife → carve, 口 mouth → cough."] },
   { id: "h-ren", lv: 4, chars: [
     { c: "人", p: "rén", id: "orang", en: "person", w: "别人" },
     { c: "入", p: "rù", id: "masuk", en: "enter", w: "入口" },
@@ -20,14 +34,14 @@ export const HANZI = [
     { c: "天", p: "tiān", id: "langit; hari", en: "sky; day", w: "天气" },
     { c: "夫", p: "fū", id: "pria; suami", en: "man; husband", w: "丈夫" },
   ], tip: ["天: garis tegak TIDAK menembus garis atas. 夫: garis tegaknya MENEMBUS ke atas.", "天: the vertical does NOT poke above the top stroke. 夫: the vertical DOES poke out the top."] },
-  { id: "h-mai", lv: 1, chars: [
-    { c: "买", p: "mǎi", id: "membeli", en: "buy", w: "买" },
-    { c: "卖", p: "mài", id: "menjual", en: "sell", w: "卖" },
-  ], tip: ["卖 = 十 + 买. Jualan butuh \"tambahan\" (untung) → 卖 punya 十 di atas.", "卖 = 十 on top of 买. Selling needs something extra (profit) → 卖 has the 十."] },
   { id: "h-tou", lv: 3, chars: [
     { c: "头", p: "tóu", id: "kepala", en: "head", w: "头发" },
     { c: "实", p: "shí", id: "nyata; sungguh", en: "real; true", w: "其实" },
   ], tip: ["头 = dua titik + 大. 实 = atap 宀 + 头 (rumah yang \"nyata\" ada atapnya).", "头 = two dots + 大. 实 = roof 宀 on top of 头."] },
+  { id: "h-mai", lv: 1, chars: [
+    { c: "买", p: "mǎi", id: "membeli", en: "buy", w: "买" },
+    { c: "卖", p: "mài", id: "menjual", en: "sell", w: "卖" },
+  ], tip: ["卖 = 十 + 买. Jualan butuh \"tambahan\" (untung) → 卖 punya 十 di atas.", "卖 = 十 on top of 买. Selling needs something extra (profit) → 卖 has the 十."] },
   { id: "h-du", lv: 3, chars: [
     { c: "读", p: "dú", id: "membaca", en: "read", w: "读" },
     { c: "续", p: "xù", id: "melanjutkan", en: "continue", w: "继续" },
@@ -59,6 +73,10 @@ export const HANZI = [
     { c: "干", p: "gān / gàn", id: "kering; mengerjakan", en: "dry; do", w: "干净" },
     { c: "于", p: "yú", id: "di; pada (formal)", en: "at; in (formal)", w: "终于" },
   ], tip: ["千: goresan atas MIRING (丿), hanya satu garis datar. 干: dua garis datar, garis tegak LURUS tanpa kait. 于: seperti 干, tapi garis tegaknya BERKAIT di bawah (亅).", "千: the top stroke SLANTS (丿), with only one flat stroke. 干: two flat strokes and a STRAIGHT vertical with no hook. 于: like 干, but the vertical HOOKS at the bottom (亅)."] },
+  { id: "h-pang", lv: 3, chars: [
+    { c: "半", p: "bàn", id: "setengah", en: "half", w: "一半" },
+    { c: "胖", p: "pàng", id: "gemuk", en: "fat", w: "胖" },
+  ], tip: ["胖 = 月 (daging/tubuh) + 半.", "胖 = 月 (flesh/body) + 半."] },
   { id: "h-qu", lv: 3, chars: [
     { c: "去", p: "qù", id: "pergi", en: "go", w: "去" },
     { c: "丢", p: "diū", id: "hilang; membuang", en: "lose; throw", w: "丢" },
@@ -67,6 +85,10 @@ export const HANZI = [
     { c: "云", p: "yún", id: "awan", en: "cloud", w: "云" },
     { c: "运", p: "yùn", id: "mengangkut; bergerak", en: "transport; move", w: "运动" },
   ], tip: ["云 = 二 + 厶. 运 = 云 + 辶 (jalan) → bergerak/mengangkut.", "云 = 二 + 厶. 运 = 云 + walking radical 辶 → move/transport."] },
+  { id: "h-jin", lv: 1, chars: [
+    { c: "今", p: "jīn", id: "sekarang; hari ini", en: "now; today", w: "今天" },
+    { c: "会", p: "huì", id: "bisa; rapat", en: "can; meeting", w: "会" },
+  ], tip: ["Atap sama (人). 今: 一 + フ di bawah. 会: 云 di bawah.", "Same roof (人). 今: 一 + フ below. 会: 云 below."] },
   { id: "h-men", lv: 4, chars: [
     { c: "问", p: "wèn", id: "bertanya", en: "ask", w: "问题" },
     { c: "间", p: "jiān", id: "antara; ruang", en: "between; room", w: "时间" },
@@ -77,6 +99,38 @@ export const HANZI = [
     { c: "休", p: "xiū", id: "beristirahat", en: "rest", w: "休息" },
     { c: "体", p: "tǐ", id: "badan", en: "body", w: "身体" },
   ], tip: ["休 = orang bersandar di pohon 木. 体 = 亻+ 本 (ada garis kecil di bawah).", "休 = a person leaning on a tree 木. 体 = 亻 + 本 (an extra short stroke at the bottom)."] },
+  { id: "h-mu", lv: 4, chars: [
+    { c: "本", p: "běn", id: "buku; dasar", en: "book; root", w: "本子" },
+    { c: "末", p: "mò", id: "ujung; akhir", en: "end", w: "周末" },
+    { c: "术", p: "shù", id: "seni; teknik", en: "art; skill", w: "技术" },
+  ], tip: ["Semua dari 木 (pohon). 本: garis pendek di BAWAH (akar). 末: garis datar panjang di ATAS (ujung pohon), lebih panjang dari garis kedua. 术: titik di kanan atas.", "All come from 木 (tree). 本: short stroke at the BOTTOM (root). 末: a long flat stroke on TOP (tip of the tree), longer than the second one. 术: a dot at the upper right."] },
+  { id: "h-lai", lv: 1, chars: [
+    { c: "来", p: "lái", id: "datang", en: "come", w: "来" },
+    { c: "米", p: "mǐ", id: "beras; meter", en: "rice; metre", w: "米饭" },
+  ], tip: ["来 = 米 + garis datar di paling atas. 米: dua titik di atas, tanpa garis atas.", "来 = 米 + a flat stroke at the very top. 米: two dots on top, no top line."] },
+  { id: "h-ke", lv: 4, chars: [
+    { c: "果", p: "guǒ", id: "buah", en: "fruit", w: "水果" },
+    { c: "课", p: "kè", id: "pelajaran", en: "lesson", w: "上课" },
+    { c: "棵", p: "kē", id: "batang (pohon)", en: "measure word (trees)", w: "棵" },
+  ], tip: ["Semua berisi 果. 课: 讠 bicara (pelajaran). 棵: 木 pohon.", "All contain 果. 课: speech 讠 (lesson). 棵: tree 木."] },
+  { id: "h-cai", lv: 4, chars: [
+    { c: "采", p: "cǎi", id: "memetik; mengumpulkan", en: "pick; gather", w: "采访" },
+    { c: "菜", p: "cài", id: "sayur; masakan", en: "vegetable; dish", w: "菜" },
+    { c: "彩", p: "cǎi", id: "warna-warni", en: "colour", w: "精彩" },
+  ], tip: ["Semua berisi 采 (爫 tangan di atas 木 → memetik). 菜 = 艹 rumput + 采 (sayur yang dipetik). 彩 = 采 + 彡 (tiga goresan → warna).", "All contain 采 (hand 爫 over 木 → pick). 菜 = grass 艹 + 采 (picked vegetables). 彩 = 采 + 彡 (three strokes → colour)."] },
+  { id: "h-li", lv: 4, chars: [
+    { c: "力", p: "lì", id: "tenaga", en: "strength", w: "努力" },
+    { c: "刀", p: "dāo", id: "pisau", en: "knife", w: "刀" },
+    { c: "万", p: "wàn", id: "sepuluh ribu", en: "ten thousand", w: "万" },
+  ], tip: ["力: goresan miring MENEMBUS ke atas garis datar. 刀: goresan miring tidak menembus. 万: ada garis datar panjang di paling atas.", "力: the slanted stroke pokes ABOVE the flat stroke. 刀: it doesn't poke through. 万: has an extra long flat stroke on top."] },
+  { id: "h-li2", lv: 4, chars: [
+    { c: "历", p: "lì", id: "mengalami; riwayat", en: "go through; history", w: "历史" },
+    { c: "厉", p: "lì", id: "keras; hebat", en: "severe; strict", w: "厉害" },
+  ], tip: ["Bunyinya sama. Di bawah 厂: 历 berisi 力, 厉 berisi 万.", "Same sound. Under 厂: 历 holds 力, 厉 holds 万."] },
+  { id: "h-ban", lv: 3, chars: [
+    { c: "办", p: "bàn", id: "mengurus", en: "handle", w: "办法" },
+    { c: "为", p: "wèi / wéi", id: "untuk; menjadi", en: "for; become", w: "因为" },
+  ], tip: ["办: titik di kiri DAN kanan 力. 为: titik di atas dan di dalam.", "办: dots on both sides of 力. 为: dots on top and inside."] },
   { id: "h-qing", lv: 4, chars: [
     { c: "情", p: "qíng", id: "perasaan", en: "feeling", w: "感情" },
     { c: "清", p: "qīng", id: "jernih; jelas", en: "clear", w: "清楚" },
@@ -89,19 +143,6 @@ export const HANZI = [
     { c: "猜", p: "cāi", id: "menebak", en: "guess", w: "猜" },
     { c: "精", p: "jīng", id: "halus; semangat", en: "fine; spirit", w: "精彩" },
   ], tip: ["Semua punya 青. 静: 争 di kanan. 猜: 犭 di kiri. 精: 米 di kiri.", "All have 青. 静: 争 on the right. 猜: 犭 on the left. 精: 米 on the left."] },
-  { id: "h-li", lv: 4, chars: [
-    { c: "力", p: "lì", id: "tenaga", en: "strength", w: "努力" },
-    { c: "刀", p: "dāo", id: "pisau", en: "knife", w: "刀" },
-    { c: "万", p: "wàn", id: "sepuluh ribu", en: "ten thousand", w: "万" },
-  ], tip: ["力: goresan miring MENEMBUS ke atas garis datar. 刀: goresan miring tidak menembus. 万: ada garis datar panjang di paling atas.", "力: the slanted stroke pokes ABOVE the flat stroke. 刀: it doesn't poke through. 万: has an extra long flat stroke on top."] },
-  { id: "h-ban", lv: 3, chars: [
-    { c: "办", p: "bàn", id: "mengurus", en: "handle", w: "办法" },
-    { c: "为", p: "wèi / wéi", id: "untuk; menjadi", en: "for; become", w: "因为" },
-  ], tip: ["办: titik di kiri DAN kanan 力. 为: titik di atas dan di dalam.", "办: dots on both sides of 力. 为: dots on top and inside."] },
-  { id: "h-li2", lv: 4, chars: [
-    { c: "历", p: "lì", id: "mengalami; riwayat", en: "go through; history", w: "历史" },
-    { c: "厉", p: "lì", id: "keras; hebat", en: "severe; strict", w: "厉害" },
-  ], tip: ["Bunyinya sama. Di bawah 厂: 历 berisi 力, 厉 berisi 万.", "Same sound. Under 厂: 历 holds 力, 厉 holds 万."] },
   { id: "h-zuo", lv: 4, chars: [
     { c: "坐", p: "zuò", id: "duduk (kata kerja)", en: "sit (verb)", w: "坐" },
     { c: "座", p: "zuò", id: "kursi; tempat duduk (benda)", en: "seat (noun)", w: "座位" },
@@ -121,16 +162,16 @@ export const HANZI = [
     { c: "经", p: "jīng", id: "melalui", en: "pass through", w: "已经" },
     { c: "轻", p: "qīng", id: "ringan; muda", en: "light; young", w: "年轻" },
   ], tip: ["Bagian kanan sama. 纟 benang → 经. 车 kendaraan → 轻 (ringan).", "Same right part. 纟 silk → 经. 车 vehicle → 轻 (light)."] },
-  { id: "h-si", lv: 4, chars: [
-    { c: "词", p: "cí", id: "kata", en: "word", w: "词语" },
-    { c: "司", p: "sī", id: "mengurus", en: "manage", w: "公司" },
-    { c: "同", p: "tóng", id: "sama", en: "same", w: "同学" },
-  ], tip: ["词 = 讠(kata) + 司. 司 terbuka di kiri. 同 tertutup di kedua sisi seperti bingkai.", "词 = 讠 (speech) + 司. 司 is open on the left. 同 is framed on both sides."] },
   { id: "h-ji2", lv: 4, chars: [
     { c: "级", p: "jí", id: "tingkat", en: "level", w: "年级" },
     { c: "极", p: "jí", id: "sangat; kutub", en: "extremely", w: "积极" },
     { c: "及", p: "jí", id: "sempat; mencapai", en: "reach; in time", w: "及时" },
   ], tip: ["Bunyinya sama, semua berisi 及. 纟 → tingkat (级), 木 → sangat (极), 及 sendiri → sempat (及时).", "Same sound, all contain 及. 纟 → level (级), 木 → extremely (极), 及 alone → in time (及时)."] },
+  { id: "h-si", lv: 4, chars: [
+    { c: "词", p: "cí", id: "kata", en: "word", w: "词语" },
+    { c: "司", p: "sī", id: "mengurus", en: "manage", w: "公司" },
+    { c: "同", p: "tóng", id: "sama", en: "same", w: "同学" },
+  ], tip: ["词 = 讠(kata) + 司. 司 terbuka di kiri. 同 tertutup di kedua sisi seperti bingkai.", "词 = 讠 (speech) + 司. 司 is open on the left. 同 is framed on both sides."] },
   { id: "h-zhu", lv: 3, chars: [
     { c: "主", p: "zhǔ", id: "pokok; tuan", en: "main; master", w: "主要" },
     { c: "往", p: "wǎng", id: "ke arah", en: "toward", w: "往" },
@@ -153,34 +194,61 @@ export const HANZI = [
     { c: "跑", p: "pǎo", id: "berlari", en: "run", w: "跑步" },
     { c: "抱", p: "bào", id: "memeluk", en: "hug", w: "抱" },
   ], tip: ["包 memberi bunyi. 饣 makanan → kenyang, 足 kaki → berlari, 扌 tangan → memeluk.", "包 gives the sound. 饣 food → full, 足 foot → run, 扌 hand → hug."] },
+  { id: "h-lv", lv: 4, chars: [
+    { c: "旅", p: "lǚ", id: "bepergian", en: "travel", w: "旅游" },
+    { c: "族", p: "zú", id: "suku; bangsa", en: "ethnic group; clan", w: "民族" },
+  ], tip: ["Kiri dan atas sama (方 + 𠂉). Bagian kanan bawah beda: 旅 punya bentuk 𧘇 (seperti ujung baju), 族 punya 矢 (anak panah).", "Same left and top (方 + 𠂉). The lower right differs: 旅 has 𧘇 (like the hem of a robe), 族 has 矢 (arrow)."] },
   { id: "h-fang", lv: 4, chars: [
     { c: "方", p: "fāng", id: "arah; persegi", en: "direction; square", w: "方便" },
     { c: "放", p: "fàng", id: "menaruh; melepas", en: "put; release", w: "放" },
     { c: "房", p: "fáng", id: "rumah; kamar", en: "house; room", w: "房间" },
     { c: "访", p: "fǎng", id: "mengunjungi; mewawancarai", en: "visit; interview", w: "采访" },
   ], tip: ["方 memberi bunyi. 攵 → aksi (menaruh), 户 pintu → rumah, 讠 kata → berkunjung, bertanya.", "方 gives the sound. 攵 → action (put), 户 door → house, 讠 speech → visit, interview."] },
-  { id: "h-lv", lv: 4, chars: [
-    { c: "旅", p: "lǚ", id: "bepergian", en: "travel", w: "旅游" },
-    { c: "族", p: "zú", id: "suku; bangsa", en: "ethnic group; clan", w: "民族" },
-  ], tip: ["Kiri dan atas sama (方 + 𠂉). Bagian kanan bawah beda: 旅 punya bentuk 𧘇 (seperti ujung baju), 族 punya 矢 (anak panah).", "Same left and top (方 + 𠂉). The lower right differs: 旅 has 𧘇 (like the hem of a robe), 族 has 矢 (arrow)."] },
-  { id: "h-le", lv: 1, chars: [
-    { c: "了", p: "le / liǎo", id: "partikel selesai/perubahan", en: "completion particle", w: "了" },
-    { c: "子", p: "zǐ / zi", id: "anak; akhiran kata benda", en: "child; noun suffix", w: "儿子" },
-  ], tip: ["子 = 了 + garis datar melintang. 了 tidak punya garis datar.", "子 = 了 + a flat stroke across it. 了 has no flat stroke."] },
-  { id: "h-ji3", lv: 3, chars: [
-    { c: "季", p: "jì", id: "musim", en: "season", w: "季节" },
-    { c: "李", p: "lǐ", id: "plum; koper (行李); marga Li", en: "plum; luggage (行李); surname Li", w: "行李" },
-  ], tip: ["Bawahnya sama (子). 季: di atas 禾 (padi, ada goresan miring di atas 木) → musim panen. 李: di atas 木 (pohon) → buah plum.", "Same bottom (子). 季: 禾 on top (grain: 木 with a slanted stroke above) → harvest season. 李: 木 (tree) on top → plum."] },
-  { id: "h-gai", lv: 4, chars: [
-    { c: "该", p: "gāi", id: "seharusnya", en: "should", w: "应该" },
-    { c: "孩", p: "hái", id: "anak", en: "child", w: "孩子" },
-    { c: "刻", p: "kè", id: "seperempat jam; mengukir", en: "quarter hour; carve", w: "刻" },
-    { c: "咳", p: "ké", id: "batuk", en: "cough", w: "咳嗽" },
-  ], tip: ["Semua berisi 亥. 讠 kata → seharusnya, 子 anak → anak, 刂 pisau → mengukir, 口 mulut → batuk.", "All contain 亥. 讠 speech → should, 子 child → child, 刂 knife → carve, 口 mouth → cough."] },
-  { id: "h-zao", lv: 4, chars: [
-    { c: "澡", p: "zǎo", id: "mandi", en: "bath", w: "洗澡" },
-    { c: "操", p: "cāo", id: "berlatih; mengoperasikan", en: "exercise; operate", w: "操场" },
-  ], tip: ["Kanan sama (喿: tiga 口 di atas 木). 氵 air → mandi (洗澡). 扌 tangan → berlatih, olahraga (操场 = lapangan olahraga).", "Same right side (喿: three 口 over 木). 氵 water → bath (洗澡). 扌 hand → exercise (操场 = sports ground)."] },
+  { id: "h-pu", lv: 4, chars: [
+    { c: "改", p: "gǎi", id: "mengubah; memperbaiki", en: "change; correct", w: "改变" },
+    { c: "敢", p: "gǎn", id: "berani", en: "dare", w: "敢" },
+    { c: "教", p: "jiāo / jiào", id: "mengajar", en: "teach", w: "教室" },
+    { c: "收", p: "shōu", id: "menerima", en: "receive", w: "收入" },
+    { c: "数", p: "shù / shǔ", id: "angka; menghitung", en: "number; count", w: "数学" },
+    { c: "故", p: "gù", id: "sebab; lama", en: "reason; old", w: "故事" },
+  ], tip: ["Kanannya 攵 (bukan 又!). 攵 = 4 goresan: miring kecil + datar di atas, lalu silang 乂 di bawah. 又 cuma 2 goresan (𠃌 + ㇏), tanpa 'topi'. Kirinya: 改 己, 敢 bentuk khusus (seperti 耳 dengan atap), 教 孝, 收 丩, 数 娄, 故 古.", "The right side is 攵 (not 又!). 攵 = 4 strokes: a small slant + a flat stroke on top, then a cross 乂 below. 又 has only 2 strokes (𠃌 + ㇏), with no 'hat'. On the left: 改 己, 敢 a special shape (like 耳 with a roof), 教 孝, 收 丩, 数 娄, 故 古."] },
+  { id: "h-pu2", lv: 4, chars: [
+    { c: "散", p: "sàn / sǎn", id: "menyebar; berjalan santai", en: "scatter; stroll", w: "散步" },
+    { c: "败", p: "bài", id: "kalah; gagal", en: "defeat; fail", w: "失败" },
+    { c: "效", p: "xiào", id: "efek", en: "effect", w: "效果" },
+    { c: "整", p: "zhěng", id: "utuh; merapikan", en: "whole; tidy", w: "整理" },
+    { c: "微", p: "wēi", id: "kecil; sedikit", en: "tiny; slight", w: "微笑" },
+    { c: "激", p: "jī", id: "bersemangat; memicu", en: "excite; stir", w: "激动" },
+  ], tip: ["Masih keluarga 攵 (bukan 又). Kirinya: 散 龷 di atas 月, 败 贝 uang → kalah, 效 交. 整 = 敕 di atas 正 (攵 di bagian atas). 微 = 彳 + 山/一/几 + 攵. 激 = 氵 + 白/方 + 攵.", "Still the 攵 family (not 又). On the left: 散 龷 over 月, 败 贝 money → lose, 效 交. 整 = 敕 over 正 (攵 in the top half). 微 = 彳 + 山/一/几 + 攵. 激 = 氵 + 白/方 + 攵."] },
+  { id: "h-shu", lv: 4, chars: [
+    { c: "没", p: "méi", id: "tidak (ada)", en: "not (have)", w: "没有" },
+    { c: "设", p: "shè", id: "mendirikan; merancang", en: "set up; design", w: "设备" },
+    { c: "段", p: "duàn", id: "bagian; potong (kata satuan)", en: "section; segment", w: "段" },
+    { c: "锻", p: "duàn", id: "menempa", en: "forge", w: "锻炼" },
+  ], tip: ["Semua punya 殳 di kanan (几 di atas 又). Kirinya: 没 氵 air, 设 讠 kata, 段 bentuk khusus (seperti tangga). 锻 = 钅 logam + 段 → menempa, melatih badan.", "All have 殳 on the right (几 over 又). On the left: 没 has 氵 water, 设 has 讠 speech, 段 a special stair-like shape. 锻 = 钅 metal + 段 → forge, train the body."] },
+  { id: "h-jiji", lv: 1, chars: [
+    { c: "几", p: "jǐ", id: "berapa", en: "how many", w: "几" },
+    { c: "机", p: "jī", id: "mesin", en: "machine", w: "手机" },
+  ], tip: ["机 = 木 + 几 (mesin dulu dari kayu).", "机 = 木 + 几 (machines used to be wooden)."] },
+  { id: "h-ban2", lv: 3, chars: [
+    { c: "般", p: "bān", id: "jenis; seperti", en: "kind; like", w: "一般" },
+    { c: "搬", p: "bān", id: "memindahkan", en: "move", w: "搬家" },
+    { c: "船", p: "chuán", id: "kapal", en: "boat", w: "船" },
+  ], tip: ["Kiri ketiganya 舟 (perahu). 般 = 舟 + 殳. 搬 = 扌 tangan + 般 → memindahkan barang. 船 = 舟 + 几 + 口 (kanannya bukan 殳).", "All three have 舟 (boat) on the left. 般 = 舟 + 殳. 搬 = 扌 hand + 般 → move things. 船 = 舟 + 几 + 口 (no 殳 on the right)."] },
+  { id: "h-you2", lv: 2, chars: [
+    { c: "左", p: "zuǒ", id: "kiri", en: "left", w: "左边" },
+    { c: "右", p: "yòu", id: "kanan", en: "right", w: "右边" },
+    { c: "在", p: "zài", id: "di; sedang", en: "at; -ing", w: "现在" },
+    { c: "有", p: "yǒu", id: "punya; ada", en: "have", w: "没有" },
+    { c: "友", p: "yǒu", id: "teman", en: "friend", w: "朋友" },
+  ], tip: ["Semua diawali bentuk 𠂇 (garis datar + goresan miring). Bawahnya: 左 工, 右 口, 在 丨+土, 有 月, 友 又.", "All start with the 𠂇 shape (a flat stroke + a slanted stroke). Below it: 左 工, 右 口, 在 丨+土, 有 月, 友 又."] },
+  { id: "h-huan", lv: 4, chars: [
+    { c: "欢", p: "huān", id: "senang", en: "joyful", w: "喜欢" },
+    { c: "观", p: "guān", id: "melihat", en: "view", w: "参观" },
+    { c: "难", p: "nán", id: "sulit", en: "difficult", w: "难" },
+    { c: "对", p: "duì", id: "benar", en: "right", w: "对" },
+    { c: "戏", p: "xì", id: "permainan; pertunjukan", en: "game; show", w: "游戏" },
+  ], tip: ["Semua berisi 又 di kiri. Kanannya: 欢 欠, 观 见 (melihat), 难 隹, 对 寸, 戏 戈.", "All have 又 on the left. On the right: 欢 欠, 观 见 (see), 难 隹, 对 寸, 戏 戈."] },
   { id: "h-jian", lv: 4, chars: [
     { c: "见", p: "jiàn", id: "melihat; bertemu", en: "see; meet", w: "看见" },
     { c: "现", p: "xiàn", id: "muncul; sekarang", en: "appear; now", w: "发现" },
@@ -192,6 +260,10 @@ export const HANZI = [
     { c: "谁", p: "shéi", id: "siapa", en: "who", w: "谁" },
     { c: "推", p: "tuī", id: "mendorong", en: "push", w: "推迟" },
   ], tip: ["Semua berisi 隹. 冫 (dua titik) → 准, 讠 kata → 谁 (bertanya), 扌 tangan → 推 (mendorong).", "All contain 隹. 冫 (two dots) → 准, 讠 speech → 谁 (asking), 扌 hand → 推 (push)."] },
+  { id: "h-zao", lv: 4, chars: [
+    { c: "澡", p: "zǎo", id: "mandi", en: "bath", w: "洗澡" },
+    { c: "操", p: "cāo", id: "berlatih; mengoperasikan", en: "exercise; operate", w: "操场" },
+  ], tip: ["Kanan sama (喿: tiga 口 di atas 木). 氵 air → mandi (洗澡). 扌 tangan → berlatih, olahraga (操场 = lapangan olahraga).", "Same right side (喿: three 口 over 木). 氵 water → bath (洗澡). 扌 hand → exercise (操场 = sports ground)."] },
   { id: "h-mian", lv: 4, chars: [
     { c: "晚", p: "wǎn", id: "malam; terlambat", en: "evening; late", w: "晚上" },
     { c: "免", p: "miǎn", id: "bebas dari", en: "exempt", w: "免费" },
@@ -241,41 +313,11 @@ export const HANZI = [
     { c: "刮", p: "guā", id: "mengerik; (angin) bertiup", en: "scrape; (wind) blow", w: "刮风" },
     { c: "乱", p: "luàn", id: "berantakan", en: "messy", w: "乱" },
   ], tip: ["Semua berisi 舌 (lidah). 话: 讠 bicara di kiri. 活: 氵 air di kiri (hidup butuh air). 刮: 刂 pisau di KANAN. 乱: kait 乚 di KANAN.", "All contain 舌 (tongue). 话: speech 讠 on the left. 活: water 氵 on the left (life needs water). 刮: knife 刂 on the RIGHT. 乱: hook 乚 on the RIGHT."] },
-  { id: "h-jiji", lv: 1, chars: [
-    { c: "几", p: "jǐ", id: "berapa", en: "how many", w: "几" },
-    { c: "机", p: "jī", id: "mesin", en: "machine", w: "手机" },
-  ], tip: ["机 = 木 + 几 (mesin dulu dari kayu).", "机 = 木 + 几 (machines used to be wooden)."] },
-  { id: "h-you2", lv: 2, chars: [
-    { c: "左", p: "zuǒ", id: "kiri", en: "left", w: "左边" },
-    { c: "右", p: "yòu", id: "kanan", en: "right", w: "右边" },
-    { c: "在", p: "zài", id: "di; sedang", en: "at; -ing", w: "现在" },
-    { c: "有", p: "yǒu", id: "punya; ada", en: "have", w: "没有" },
-    { c: "友", p: "yǒu", id: "teman", en: "friend", w: "朋友" },
-  ], tip: ["Semua diawali bentuk 𠂇 (garis datar + goresan miring). Bawahnya: 左 工, 右 口, 在 丨+土, 有 月, 友 又.", "All start with the 𠂇 shape (a flat stroke + a slanted stroke). Below it: 左 工, 右 口, 在 丨+土, 有 月, 友 又."] },
   { id: "h-yuan2", lv: 4, chars: [
     { c: "员", p: "yuán", id: "anggota; staf", en: "member; staff", w: "服务员" },
     { c: "贵", p: "guì", id: "mahal", en: "expensive", w: "贵" },
     { c: "责", p: "zé", id: "tanggung jawab", en: "duty", w: "负责" },
   ], tip: ["Semua punya 贝 (uang) di bawah. 员: 口 di atas. 贵: 中 + garis. 责: 龶 di atas.", "All have 贝 (money) below. 员: 口 on top. 贵: 中 + stroke. 责: 龶 on top."] },
-  { id: "h-ke", lv: 4, chars: [
-    { c: "果", p: "guǒ", id: "buah", en: "fruit", w: "水果" },
-    { c: "课", p: "kè", id: "pelajaran", en: "lesson", w: "上课" },
-    { c: "棵", p: "kē", id: "batang (pohon)", en: "measure word (trees)", w: "棵" },
-  ], tip: ["Semua berisi 果. 课: 讠 bicara (pelajaran). 棵: 木 pohon.", "All contain 果. 课: speech 讠 (lesson). 棵: tree 木."] },
-  { id: "h-mu", lv: 4, chars: [
-    { c: "本", p: "běn", id: "buku; dasar", en: "book; root", w: "本子" },
-    { c: "末", p: "mò", id: "ujung; akhir", en: "end", w: "周末" },
-    { c: "术", p: "shù", id: "seni; teknik", en: "art; skill", w: "技术" },
-  ], tip: ["Semua dari 木 (pohon). 本: garis pendek di BAWAH (akar). 末: garis datar panjang di ATAS (ujung pohon), lebih panjang dari garis kedua. 术: titik di kanan atas.", "All come from 木 (tree). 本: short stroke at the BOTTOM (root). 末: a long flat stroke on TOP (tip of the tree), longer than the second one. 术: a dot at the upper right."] },
-  { id: "h-lai", lv: 1, chars: [
-    { c: "来", p: "lái", id: "datang", en: "come", w: "来" },
-    { c: "米", p: "mǐ", id: "beras; meter", en: "rice; metre", w: "米饭" },
-  ], tip: ["来 = 米 + garis datar di paling atas. 米: dua titik di atas, tanpa garis atas.", "来 = 米 + a flat stroke at the very top. 米: two dots on top, no top line."] },
-  { id: "h-cai", lv: 4, chars: [
-    { c: "采", p: "cǎi", id: "memetik; mengumpulkan", en: "pick; gather", w: "采访" },
-    { c: "菜", p: "cài", id: "sayur; masakan", en: "vegetable; dish", w: "菜" },
-    { c: "彩", p: "cǎi", id: "warna-warni", en: "colour", w: "精彩" },
-  ], tip: ["Semua berisi 采 (爫 tangan di atas 木 → memetik). 菜 = 艹 rumput + 采 (sayur yang dipetik). 彩 = 采 + 彡 (tiga goresan → warna).", "All contain 采 (hand 爫 over 木 → pick). 菜 = grass 艹 + 采 (picked vegetables). 彩 = 采 + 彡 (three strokes → colour)."] },
   { id: "h-bei", lv: 4, chars: [
     { c: "比", p: "bǐ", id: "dibanding", en: "compare", w: "比较" },
     { c: "北", p: "běi", id: "utara", en: "north", w: "北京" },
@@ -300,14 +342,14 @@ export const HANZI = [
     { c: "钱", p: "qián", id: "uang", en: "money", w: "钱" },
     { c: "线", p: "xiàn", id: "benang; garis", en: "line", w: "线上" },
   ], tip: ["Kanan sama (戋). 钱: 钅 logam (uang). 线: 纟 benang.", "Same right side (戋). 钱: metal 钅 (money). 线: thread 纟."] },
-  { id: "h-lu", lv: 4, chars: [
-    { c: "绿", p: "lǜ", id: "hijau", en: "green", w: "绿" },
-    { c: "录", p: "lù", id: "mencatat; merekam", en: "record", w: "记录" },
-  ], tip: ["绿 = 纟 benang + 录. 录 berdiri sendiri tanpa 纟. Bunyinya mirip (lǜ / lù).", "绿 = thread 纟 + 录. 录 stands alone without 纟. They sound alike too (lǜ / lù)."] },
   { id: "h-zhao", lv: 1, chars: [
     { c: "找", p: "zhǎo", id: "mencari", en: "look for", w: "找" },
     { c: "我", p: "wǒ", id: "saya", en: "I", w: "我们" },
   ], tip: ["找: 扌 + 戈. 我: kiri bukan 扌, ada garis miring di atas.", "找: 扌 + 戈. 我: the left isn't 扌, it has a slanted stroke on top."] },
+  { id: "h-lu", lv: 4, chars: [
+    { c: "绿", p: "lǜ", id: "hijau", en: "green", w: "绿" },
+    { c: "录", p: "lù", id: "mencatat; merekam", en: "record", w: "记录" },
+  ], tip: ["绿 = 纟 benang + 录. 录 berdiri sendiri tanpa 纟. Bunyinya mirip (lǜ / lù).", "绿 = thread 纟 + 录. 录 stands alone without 纟. They sound alike too (lǜ / lù)."] },
   { id: "h-zhen", lv: 4, chars: [
     { c: "真", p: "zhēn", id: "sungguh", en: "really", w: "真" },
     { c: "直", p: "zhí", id: "lurus; terus", en: "straight", w: "一直" },
@@ -370,10 +412,6 @@ export const HANZI = [
     { c: "期", p: "qī", id: "periode", en: "period", w: "星期" },
     { c: "基", p: "jī", id: "dasar", en: "base", w: "基础" },
   ], tip: ["Semua berisi 其. 期: 月 di kanan (waktu). 基: 土 di bawah (fondasi).", "All contain 其. 期: moon 月 on the right (time). 基: earth 土 below (foundation)."] },
-  { id: "h-jin", lv: 1, chars: [
-    { c: "今", p: "jīn", id: "sekarang; hari ini", en: "now; today", w: "今天" },
-    { c: "会", p: "huì", id: "bisa; rapat", en: "can; meeting", w: "会" },
-  ], tip: ["Atap sama (人). 今: 一 + フ di bawah. 会: 云 di bawah.", "Same roof (人). 今: 一 + フ below. 会: 云 below."] },
   { id: "h-bian", lv: 4, chars: [
     { c: "便", p: "biàn", id: "praktis", en: "convenient", w: "方便" },
     { c: "使", p: "shǐ", id: "membuat; memakai", en: "make; use", w: "使用" },
@@ -412,24 +450,6 @@ export const HANZI = [
     { c: "团", p: "tuán", id: "kelompok; bulat", en: "group; round", w: "团圆" },
     { c: "因", p: "yīn", id: "sebab", en: "cause", w: "因为" },
   ], tip: ["Semua dalam kotak 囗. Isinya: 玉 (国), 冬 (图), 元 (园), 才 (团), 大 (因).", "All inside the box 囗. Inside: 玉 (国), 冬 (图), 元 (园), 才 (团), 大 (因)."] },
-  { id: "h-huan", lv: 4, chars: [
-    { c: "欢", p: "huān", id: "senang", en: "joyful", w: "喜欢" },
-    { c: "观", p: "guān", id: "melihat", en: "view", w: "参观" },
-    { c: "难", p: "nán", id: "sulit", en: "difficult", w: "难" },
-    { c: "对", p: "duì", id: "benar", en: "right", w: "对" },
-    { c: "戏", p: "xì", id: "permainan; pertunjukan", en: "game; show", w: "游戏" },
-  ], tip: ["Semua berisi 又 di kiri. Kanannya: 欢 欠, 观 见 (melihat), 难 隹, 对 寸, 戏 戈.", "All have 又 on the left. On the right: 欢 欠, 观 见 (see), 难 隹, 对 寸, 戏 戈."] },
-  { id: "h-shu", lv: 4, chars: [
-    { c: "没", p: "méi", id: "tidak (ada)", en: "not (have)", w: "没有" },
-    { c: "设", p: "shè", id: "mendirikan; merancang", en: "set up; design", w: "设备" },
-    { c: "段", p: "duàn", id: "bagian; potong (kata satuan)", en: "section; segment", w: "段" },
-    { c: "锻", p: "duàn", id: "menempa", en: "forge", w: "锻炼" },
-  ], tip: ["Semua punya 殳 di kanan (几 di atas 又). Kirinya: 没 氵 air, 设 讠 kata, 段 bentuk khusus (seperti tangga). 锻 = 钅 logam + 段 → menempa, melatih badan.", "All have 殳 on the right (几 over 又). On the left: 没 has 氵 water, 设 has 讠 speech, 段 a special stair-like shape. 锻 = 钅 metal + 段 → forge, train the body."] },
-  { id: "h-ban2", lv: 3, chars: [
-    { c: "般", p: "bān", id: "jenis; seperti", en: "kind; like", w: "一般" },
-    { c: "搬", p: "bān", id: "memindahkan", en: "move", w: "搬家" },
-    { c: "船", p: "chuán", id: "kapal", en: "boat", w: "船" },
-  ], tip: ["Kiri ketiganya 舟 (perahu). 般 = 舟 + 殳. 搬 = 扌 tangan + 般 → memindahkan barang. 船 = 舟 + 几 + 口 (kanannya bukan 殳).", "All three have 舟 (boat) on the left. 般 = 舟 + 殳. 搬 = 扌 hand + 般 → move things. 船 = 舟 + 几 + 口 (no 殳 on the right)."] },
   { id: "h-guan", lv: 4, chars: [
     { c: "关", p: "guān", id: "menutup", en: "close", w: "关" },
     { c: "送", p: "sòng", id: "mengantar; memberi", en: "send; give", w: "送" },
@@ -448,10 +468,6 @@ export const HANZI = [
     { c: "内", p: "nèi", id: "dalam", en: "inside", w: "内容" },
     { c: "肉", p: "ròu", id: "daging", en: "meat", w: "肉" },
   ], tip: ["两: dua 人 di dalam. 雨: empat titik. 内: satu 人. 肉: dua 人 (seperti 两 tapi tanpa garis atas).", "两: two 人 inside. 雨: four dots. 内: one 人. 肉: two 人 (like 两 without the top line)."] },
-  { id: "h-pang", lv: 3, chars: [
-    { c: "半", p: "bàn", id: "setengah", en: "half", w: "一半" },
-    { c: "胖", p: "pàng", id: "gemuk", en: "fat", w: "胖" },
-  ], tip: ["胖 = 月 (daging/tubuh) + 半.", "胖 = 月 (flesh/body) + 半."] },
   { id: "h-huai", lv: 3, chars: [
     { c: "不", p: "bù", id: "tidak", en: "not", w: "不" },
     { c: "坏", p: "huài", id: "rusak; jahat", en: "bad", w: "坏" },
@@ -494,6 +510,7 @@ export const HANZI = [
     { c: "乒", p: "pīng", id: "ping (乒乓球)", en: "ping (table tennis)", w: "乒乓球" },
     { c: "乓", p: "pāng", id: "pong (乒乓球)", en: "pong (table tennis)", w: "乒乓球" },
   ], tip: ["Atas sama (丘). 乒: \"kaki\" miring di KIRI bawah. 乓: titik di KANAN bawah. Urutannya: kiri dulu (乒) lalu kanan (乓).", "Same top (丘). 乒: a slanted \"foot\" at the bottom LEFT. 乓: a dot at the bottom RIGHT. Left comes first (乒), then right (乓)."] },
+
 ];
 
 // 近义词: { id, lv, words: [hanzi…], note: [id, en], ex: [{ s: "…__…", a: indeks kata benar, tr: [id, en] }] }
